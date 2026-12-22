@@ -1,0 +1,71 @@
+# Running Play Valletta on the web
+
+The [GitHub repository](https://github.com/philipmeng/play-valletta) holds the editable game, geography, photograph inventory and original imagery. Publish only `walk/web-dist/` to a static HTTPS host. The browser handles navigation, physics, sunlight, the noon gun and local saves. No API key or server process is required.
+
+## What players download
+
+The release checker measured the following sizes on the initial web release. MB uses 1,000,000 bytes. Figures describe files on disk unless compression is specified.
+
+| Content | MB | When needed |
+| --- | ---: | --- |
+| Original image library | 838.54 | Development and the full-resolution local edition |
+| Web image library, including all details and crops | 112.54 | Only if every image is requested |
+| 17 shared maps and landmark images | 4.19 | Before play |
+| 571 tiny street previews in one image | 1.71 | Before play |
+| HTML, CSS, JavaScript and those starting images | 8.07 | Estimated first load with gzip for text |
+| Same starting files with uncompressed text | 11.44 | On a host without text compression |
+| Complete static deployment, including credits and downloads | 125.08 | Storage on the host |
+
+The starting total excludes up to 0.13 MB of WOFF2 fonts, HTTP overhead and nearby detail images that begin loading as the scene opens. It is not a measured page-load time. The web library is about 87% smaller than the original imagery. A compressed image still occupies GPU memory after decoding. The game therefore limits both pixel dimensions and the number of close-up textures.
+
+## How the release reduces load
+
+- The web build resizes each image from its original, preserves orientation, creates 78 dedicated close-up crops and strips camera metadata from the WebP derivatives. Each derivative has a content hash in its URL. The album can display the uncropped composition. Credits and original files remain in the repository.
+- Citywide preview textures remain visible during travel. Desktop streams up to four detail images at once and keeps up to 32 nearby. Touch and data-saving devices use two and 14. A failed download leaves its preview in place. Moving across the map discards late results for the old location.
+- Web meshes retain full-precision positions and texture coordinates. Unit normals and in-range linear colours use half the original attribute storage. Distant masonry uses simpler indices. Whole batches can be skipped where continuous opaque walls obscure them.
+- Auto varies the canvas resolution in response to sustained performance. Players can choose High, Balanced or Light under Controls and settings. The web build reduces the shadow map to 2048 pixels on desktop and 1024 on touch devices. Hidden tabs and modal panels pause rendering.
+- Street construction yields between groups of buildings. All neighbourhoods still need to be built in memory. WebGL 2 with hardware acceleration is required. A low-memory phone can still run out of memory before the first frame.
+
+These choices follow [MDN’s WebGL guidance](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices) on memory budgets, draw batching and smaller rendering buffers.
+
+## Rendering checks
+
+A headless comparison used the same city, camera positions, 63° field of view and 16:9 viewport with the normal distance rules enabled in both runs. These counts measure triangles in the camera frustum before and after removing batches fully hidden by intervening walls. They do not measure GPU time, extra shadow passes or frames per second.
+
+| View | Without wall culling | Web edition | Reduction |
+| --- | ---: | ---: | ---: |
+| City Gate | 9,745,157 | 5,760,487 | 41% |
+| Republic Street, model x = 222 | 8,824,982 | 3,472,348 | 61% |
+| Republic Street, model x = 432 | 6,526,125 | 3,532,494 | 46% |
+| St George’s Square | 4,922,176 | 3,887,693 | 21% |
+| Upper Barrakka harbour view | 411,341 | 411,341 | 0% |
+
+## Hosting decision
+
+Use the existing Cloudflare-backed Sites project for the public game. This allows a versioned static release without introducing another hosting account. The source and the public site have separate release histories. Pushing to GitHub alone does not replace the live game.
+
+| Alternative | Fit |
+| --- | --- |
+| [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) | Preferred independent option if direct control of caching or a custom domain becomes important. Cloudflare lists static requests as free and unlimited. Those terms apply to its own service. Check the managed host’s terms separately. |
+| [Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/) | The build is below the 25 MiB individual file limit. Upload the static directory or build from Git with the root set to `walk`, the command `npm run build:web && npm run check:web` and the output `web-dist`. |
+| [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | Straightforward fallback for this public repository. The site fits the 1 GB published size limit. The 100 GB/month soft bandwidth limit makes long, image-heavy visits worth monitoring. Use a dedicated publishing branch with the contents of `web-dist` at its root and retain `.nojekyll`. |
+
+When the host exposes cache controls, give fingerprinted `assets/` and `media/` [long immutable lifetimes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control). Revalidate the HTML, credit files and geography downloads. Serve the complete release atomically and retain the previous release for rollback. Avoid preloading the entire photo library or precaching every street in a service worker.
+
+## Release checklist
+
+From `walk/` with Node.js 22.19 or a compatible later Node 22 release, run
+
+```sh
+npm ci
+npm run build:web
+npm run check:web
+node --test --test-concurrency=2 tests/*.test.js
+npm run preview:web
+```
+
+1. Compare the reported bootstrap and total sizes with the table. Investigate an unexplained increase, a missing image or a broken relative path. Keep the notices and downloadable geographic records together with the build.
+2. Test free movement and 8× travel at City Gate, a shop photograph on Republic Street, map jumps and the salute view at `?view=salute`. Check the city on a phone as well as a desktop before promising performance for either.
+3. Save the validated static build as a new hosting version, deploy it to the public audience, then check the live URL with no login. Verify a hashed script, an image, the credits and a deep link. Roll back by redeploying the prior saved version if a regression appears.
+4. For a future performance pass, measure time to first movement, frame-time percentiles and peak memory on low-end devices. Compare City Gate, a dense shopping street and the open harbour using the same viewport. If city construction dominates, split distant decorative geometry into neighbourhoods while keeping the collision map and skyline available. If texture memory dominates, benchmark [KTX2 GPU textures](https://threejs.org/docs/pages/KTX2Loader.html) against the WebP path before adding a decoder.
+

@@ -1,0 +1,9 @@
+# 183 Triq ir-Repubblika
+
+The [model](../walk/src/republicGrey.js) follows the April 2018 photographs in [Buildings of Malta’s Republic Street survey](https://www.buildingsofmalta.com/valletta-triq-irrepubblika-20172021). VAL 1530 identifies number 183. The paired view VAL 876+877 shows 183 on the left and 180 on the right. VAL 1531 confirms that the stacked cream galleries and green doors belong to 180. The photographs served as visual references only.
+
+The larger grey timber gallery has six front lights, smaller transoms, a corrugated hood and four curved stone consoles. The lower taupe gallery has three lights, an open central sash and a hanging red and white cloth. Its indistinct emblem is simplified. Other details include the carved window hoods, pale arched doorway, boarded opening with mesh above, sagging cables and a square chimney with a black flue. The fittings, paint and cloth reflect that 2018 view. Their current condition is unknown.
+
+The frontage runs from 18.20 to 31.84 m along edge 0 of [way 261426831](https://www.openstreetmap.org/way/261426831), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Malta’s Planning Authority [2018 terrain](https://portal.data.gov.mt/dataset/digital-terrain-model-2018) and [surface](https://portal.data.gov.mt/dataset/digital-surface-model-2018) models, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), suggest a roughly 13–14 m roof height. The parapet is 13.60 m above the reference pavement. The shallow hip behind it, 10.65 m building depth, opening positions and boundary with number 188 are estimates.
+
+For the six grey lights, stand at local (933.31, 1.06) and look towards (935.80, −8.79) with a pitch of +0.57 radians. For the lower gallery, use (938.14, −2.15) looking towards (941.15, −9.20) at +0.37. Both sightlines were checked against the isolated model. Four paths parallel to the wall, 0.55–2.55 m out, passed the local collision check.

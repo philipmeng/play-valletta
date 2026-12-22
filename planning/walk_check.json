@@ -1,0 +1,99 @@
+{
+  "route_source": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright (ODbL 1.0). Via Geofabrik, 2026-12-16. Includes proposed crossings and editorial route selection. For game production planning only.",
+  "grid_source": "Malta Planning Authority, DTM and DSM 2018, CC BY 4.0 per catalogue. Subset and median sampling by project. See README.md.",
+  "horizontal_crs": "EPSG:32633",
+  "main_plan_length_m": 466.2,
+  "branch_one_way_plan_length_m": 120.9,
+  "dtm": {
+    "sha256": "42398893b428067547d99a2823e5596d4adc581eeb0cbd5b82ae9f17ddf9a684",
+    "size_px": [
+      3067,
+      2267
+    ],
+    "top_left_m": [
+      455600.01298225595,
+      3972669.940830736
+    ],
+    "spacing_m": [
+      0.15000160800000892,
+      0.1500016080000305
+    ],
+    "nodata": 0,
+    "type": "uint8"
+  },
+  "dsm": {
+    "sha256": "3e43c1e41e79f28637b88c3e925ef02e5baf638428f0c2a2dd49396ed47c5160",
+    "size_px": [
+      3067,
+      2267
+    ],
+    "top_left_m": [
+      455600.113028864,
+      3972669.9407857363
+    ],
+    "spacing_m": [
+      0.15000160799998993,
+      0.1500016080000305
+    ],
+    "nodata": 0,
+    "type": "uint8"
+  },
+  "method": "Independent 5 by 5 pixel medians at the same projected locations. Raw codes only. No vertical unit or datum has been inferred.",
+  "gate_probes": [
+    {
+      "along_walk_m": 0,
+      "dtm_raw": 48,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 5,
+      "dtm_raw": 38,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 10,
+      "dtm_raw": 32,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 15,
+      "dtm_raw": 32,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 20,
+      "dtm_raw": 32,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 25,
+      "dtm_raw": 33,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 30,
+      "dtm_raw": 38,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 35,
+      "dtm_raw": 48,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 40,
+      "dtm_raw": 48,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 45,
+      "dtm_raw": 48,
+      "dsm_raw": 48
+    },
+    {
+      "along_walk_m": 50,
+      "dtm_raw": 47,
+      "dsm_raw": 48
+    }
+  ]
+}

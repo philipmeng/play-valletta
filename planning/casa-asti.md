@@ -1,0 +1,21 @@
+# Casa Asti, 18 Triq Sant’ Ursola
+
+## Location
+
+[Casa Asti](https://casaastimalta.com/) gives its address as 18 St Ursula Street, Valletta. In [Buildings of Malta, VAL 1012, May 2019](https://www.buildingsofmalta.com/valletta-triq-sant-ursula), the projecting ASTI sign and its entrance are on the left as the steps descend from Melita. The same sequence appears in the [earlier downhill street view published 18 February 2016](https://www.polsatnews.pl/wiadomosc/2016-02-18/malta-w-tym-hotelu-zatrzymal-sie-kajetan-p-unikatowe-zdjecia-polsat-news/). The address, direction of descent and doorway sequence put the entrance on the north wall. They also help distinguish the building from a generated sliver on Melita Street.
+
+The hotel entrance is aligned with the projection of OpenStreetMap node 5643696862 on way 1224769968, edge 1, at local **[256.70, 224.87]**. Its wall faces the steps, about 1.21 m from the node. The uphill brasserie occupies the adjoining face 1224769967, edge 1, centred at **[252.07, 224.95]**. Both elevations end at the existing corners. The opposite side, way 551049888, is unchanged. Treat the split between the two modelled faces as a construction seam. The photographs do not establish property boundaries.
+
+## Exterior evidence
+
+- [The hotel gallery](https://casaastimalta.com/gallery/) and [the front door](https://casaastimalta.com/wp-content/uploads/2017/10/Casa-asti.jpg) show the white panelled entrance, dark inner glazing, trellis, wall lantern, framed notice and square white tubs. Capture dates are unclear.
+- [The joint street view](https://cf.bstatic.com/xdata/images/hotel/max1024x768/210822435.jpg?k=0e289db4e8650a486c6722036da913a63194f46795a1a16710f8aef3803e071e&o=) and [the reverse view up the steps](https://images.trvl-media.com/lodging/33000000/32630000/32623400/32623398/b28942c5.jpg) show the higher arched brasserie mouth, curved white leaves, wreaths and bright fanlight. The earlier photograph shows a reddish brown door at this position. This model uses the white painted appearance. These undated views do not confirm present-day trading or decoration.
+- [VAL 1012 at full size](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/1619772513749-DHVC7VBB1N3S0FGCX19D/1+VAL+1012+%28ss%29.jpg) resolves the bowed grille, stone consoles, short pale balcony, vertical lettering, downhill iron rail and stacked galleries. VAL 1013 and 1014 show numbers 21 and 22 further down the stairs.
+
+## Reconstruction and checks
+
+The four recesses follow the street grade. [OpenStreetMap way 699411791](https://www.openstreetmap.org/way/699411791) records 142 steps on the flight. For this frontage the local terrain approximation is `y = 1.80 − 0.182 × (x − 244.88)`. It gives **+0.49 m** under the brasserie and **−0.35 m** under the guesthouse, a fall of **0.84 m**. The two downhill doors sit at −1.00 and −1.62 m. These values are game coordinates at the centres of the openings, before the small threshold upstands. The model reads the actual terrain at runtime.
+
+The upper windows and cornice follow a common level roof at **14.30 m**. The lowest projecting gallery and the neighbouring iron balcony sit above their respective lintels, allowing for the depth of the stone supports. Opening widths, vestibule depths, floor heights, upper window spacing, the enclosed upper gallery at the Melita end and the roof elevation are estimates. The small opening seen beside the entrance in 2016 is largely hidden behind plants in the hotel views. The model shows the trellis and tubs there. The bar and reception glimpses are shallow scenery. The signage is drawn locally and no third-party exterior photograph is distributed with this study.
+
+An isolated build of the two cut shells checked their four opening limits, finite vertex data, wall and planter collisions, and sightlines to the doors and both faces of the blade. A 12.5 cm grid covered 5,943 walkable samples around the two faces at the stated grade and with the centre of the stairs raised and lowered by 6 cm. All three runs found no solid surface between 0.19 and 1.94 m above the local grade. This check excludes the actual tread meshes, surrounding street furniture and the rest of the city.

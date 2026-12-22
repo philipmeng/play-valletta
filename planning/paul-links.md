@@ -1,0 +1,27 @@
+# From the palace to the St Paul Street hill
+
+**Republic Street to St Paul Street** (`?walk=st-paul`) begins at St George’s Square. Look for the pale sign and glass counter at [232 Republic Street](republic-bank.md). Pass the [steps at number 90 and the two cafés](republic-shops.md) after Palazzo de La Salle and turn at [Hollywood](nicholas-east.md). The [street at 121](st-nicholas.md) leads towards the church of St Nicholas. Walk past the church to St Francis of Paola, then turn uphill to the corner of St Christopher Street.
+
+**Ta’ Nenu and Breakwater Bar loop** (`?walk=nenu`) begins and ends at St Dominic’s Basilica. You can also walk the entire block freely in either direction. The two walks share the turn at the bar, the side of the church and the first half of the climb.
+
+## Reading the street
+
+| Location and camera | Evidence and uncertainties |
+| --- | --- |
+| Merchants Street, `?view=breakwater` | [The 2024 exterior view](https://img05.restaurantguru.com/rb2c-Breakwater-Bar-exterior-2024-04.jpg) and [bar photographs](https://restaurantguru.com/Breakwater-bar-Valletta) show the dark lettered board, side lights, two small lamps, red four-light gallery, lifted lower windows, flagpoles and square tables. The inside of the bar, the top of the corner and the lettering are interpretations. |
+| `?view=bowed-grilles` and `?view=merchants-pair` | [Txllxt TxllxT, 6 October 2017](https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Merchant%27s_Street_-_At_St._Nicholas_Street.jpg), CC BY-SA 4.0, looks uphill past the first two curved guards towards a tall arched entrance and three rusticated bays. A pierced wooden balcony return appears at the edge of [Georgios86’s view on 22 August 2026](https://commons.wikimedia.org/wiki/File:Saint_Nicolaos_Greek_Orthodox_Church,_Valletta,_Malta.jpg). The colour on the neighbour in the 2024 bar picture is lighter than it was in 2017. |
+| St Nicholas Street | The [bar](https://www.openstreetmap.org/node/11581977711) and [St Francis corner](hospital-lower.md) fix the ends of the street. Seven west-side wall segments follow mapped plot widths and the Planning Authority’s 2018 surface. The entrances and woodwork along the middle stretch are inferred. The church and the opposite side have separate studies. |
+| St Paul Street, `?view=paul-fanlights` | [Panek, 14 May 2025](https://commons.wikimedia.org/wiki/File:Ulica_%C5%9Bw_paw%C5%82a_przy_%C5%9Bw_miko%C5%82aja_valletta.jpg), CC BY-SA 4.0. Compare the two grey doors on the right, rectangular and arched iron fanlights, curled pale guard, planted rails, the bollard and the double yellow return. The parked cars follow the stagger of the photograph. They are representative models. The [left-hand row](paul-market.md) includes the shop at 183 that opened after the picture. |
+| 135–149, `?view=paul-overlap`, `?view=grey-pair` and `?view=paul-rails` | The November 2015 [Buildings of Malta sequence](https://www.buildingsofmalta.com/valletta-triq-san-pawl-1), VAL 71–75 and 1172, gives the order and grouping of the cases, the five lights over three iron guards and the stair in the roofline. The 2025 view supplies the more recent colours where visible. The centre of the row is foreshortened. |
+| Duminku, `?view=duminku` | VAL 71 shows a red door, dark open sash, short white balcony and a broad iron rail turning the corner at the third storey. The rail and deck follow the same curve. [Malta Public Transport](https://www.publictransport.com.mt/route/133/) identifies stop 6370 on route 133. Its [map point](https://www.openstreetmap.org/node/13322207355) locates the flag. |
+| Towards St Christopher Street | The [west block](paul-west.md) includes the tall door at 117 and three round lights. For the return by [St Dominic Street](nenu.md), look for the bakery’s red sign. |
+
+## Restoring the missing frontage
+
+A 12.62 m gap separated [way 730422574](https://www.openstreetmap.org/way/730422574) and [way 730422563](https://www.openstreetmap.org/way/730422563). The [2018 surface and terrain](peninsula.md) put the roofs here at roughly 42–43 m above sea level and the road near 31–33 m. Both photographic sequences show continuous houses. The model closes the street edge and follows the stepped party walls back to the change of level. The [extra polygon](../walk/src/paulPlan.js) has a local key of −1. The [OpenStreetMap](https://www.openstreetmap.org/copyright) data file remains unchanged. The limits of the rear light wells are approximate.
+
+The half-metre flood from City Gate previously reached 998 samples within the missing house and connected courts. The test checks that the shortcut has closed, the whole public lane remains reachable and the player can round the neighbouring block in either direction. The new work adds 111 openings across these side streets and a separate recessed counter on Republic Street.
+
+## Photographs and attribution
+
+The original uphill and Merchants Street views and the [Rhododendrites bakery photograph](https://commons.wikimedia.org/wiki/File:Nenu_the_Artisan_Baker.jpg) from 16 October 2023 are available with the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) credits in the game. The [inventory](street-photo-sources.json) records the checksums of the three added images. Their projections are in the [north row](../walk/src/paulNorth.js), [shops](../walk/src/paulMarket.js), [bakery](../walk/src/nenu.js) and [Merchants Street](../walk/src/breakwater.js) models. The other shop and survey photographs are linked as visual references only.

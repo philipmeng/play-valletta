@@ -1,0 +1,100 @@
+// Build the hosted edition without copying hundreds of full-resolution
+// originals into the public site. The offline pipeline keeps those intact.
+import { build } from 'vite'
+import sharp from 'sharp'
+import { createHash } from 'node:crypto'
+import { readFile, writeFile, mkdir, copyFile, stat, readdir } from 'node:fs/promises'
+import { availableParallelism } from 'node:os'
+import { streetPhotos, photoFile } from '../src/streetPhotos.js'
+import { photos } from '../src/photos.js'
+import { photoRegions } from '../src/world.js'
+
+const out='web-dist', cache='.web-cache'
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,16)
+const keys=streetPhotos.map(p=>p.key)
+const size=128,cols=Math.ceil(Math.sqrt(keys.length))
+const entries=[...keys,...photos.map(p=>p.key),...['stone','light','dark','paving','rough','street'].flatMap(n=>[n,n+'-normal'])]
+const files={},thumbs=[]
+await build({base:'./',publicDir:false,build:{outDir:out,emptyOutDir:true}})
+await mkdir(out+'/media',{recursive:true})
+await mkdir(cache,{recursive:true})
+sharp.cache({memory:40,files:10,items:48})
+sharp.concurrency(1)
+const recipe=hash(await readFile(new URL(import.meta.url)))
+const media=async(key,buf)=>{
+  const file='media/'+key+'.'+hash(buf)+'.webp'
+  await writeFile(out+'/'+file,buf)
+  return file
+}
+let pixels=0,originals=0
+async function compile(key,i){
+  const input=await readFile('public/'+photoFile(key))
+  const region=photoRegions[key]
+  const source=sharp(input).autoOrient()
+  const info=await source.metadata()
+  const {width,height}=info.autoOrient
+  originals+=input.length
+  pixels+=width*height
+  const id=cache+'/'+key+'-'+hash(recipe+hash(input)+JSON.stringify(region))
+  const cached=async(suffix,create)=>{
+    const filename=id+suffix+'.webp'
+    try{return await readFile(filename)}
+    catch(e){if(e.code!=='ENOENT')throw e}
+    const data=await create()
+    await writeFile(filename,data)
+    return data
+  }
+  const street=i<keys.length
+  const normal=key.endsWith('-normal'),base=i>=keys.length+photos.length
+  const limit=street?1280:base?1024:1536
+  const encode=(image,edge,quality)=>image.resize({width:edge,height:edge,fit:'inside',withoutEnlargement:true})
+    .webp({quality,effort:4,smartSubsample:!normal}).toBuffer()
+  const full=await cached('full',()=>encode(source.clone(),limit,normal?88:street?80:84))
+  const file=await media(key,full)
+  let detail=file
+  if(street){
+    let texture=full
+    if(region){
+      const [u,v,w,h]=region
+      const left=Math.floor(u*width),top=Math.floor(v*height)
+      const rect={left,top,width:Math.min(width,Math.ceil((u+w)*width))-left,height:Math.min(height,Math.ceil((v+h)*height))-top}
+      texture=await cached('crop',()=>encode(source.clone().extract(rect),1280,85))
+      detail=await media(key+'-cut',texture)
+    }
+    const tile=await sharp(texture).resize(size,size,{fit:'fill'}).removeAlpha().raw().toBuffer()
+    thumbs[i]={input:tile,raw:{width:size,height:size,channels:3},left:i%cols*size,top:Math.floor(i/cols)*size}
+  }
+  files[key]={file,...(detail!==file?{detail}:{}),...(street?{tile:i}:{})}
+}
+let next=0
+await Promise.all(Array.from({length:Math.min(5,Math.max(2,availableParallelism()-1))},async()=>{
+  while(next<entries.length){
+    const i=next++
+    await compile(entries[i],i)
+    if(i%100===0)console.log('Prepared',i+1,'of',entries.length,'images')
+  }
+}))
+const sheet=await sharp({create:{width:size*cols,height:size*Math.ceil(keys.length/cols),channels:3,background:'#9e9383'}})
+  .composite(thumbs).webp({quality:71,effort:4}).toBuffer()
+const atlas=await media('preview',sheet)
+const manifest={atlas,size,cols,files:Object.fromEntries(entries.map(k=>[k,files[k]]))}
+const html=await readFile(out+'/index.html','utf8')
+// Local filenames only. No third-party image service or analytics at runtime.
+// The opening photograph is also a required City Gate texture. Use its
+// fingerprinted URL for both so the browser only needs one copy.
+const splash=`<style>
+#loader{background:linear-gradient(#0d233655,#081d29aa 55%,#061924c9),url("./${files.bridge.file}") center/cover;color:#fff9ec;text-shadow:0 2px 14px #0a1e2299}
+#loader .credit{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:20px;color:inherit;font:11px/1.6 system-ui;letter-spacing:.015em;text-underline-offset:3px}
+</style>`
+const credit='<a class="credit" href="./sources.txt" target="_blank" rel="noopener">City Gate · Matthew Axiak · CC BY-SA 4.0</a>'
+await writeFile(out+'/index.html',html.replace('</head>',splash+'<script>globalThis.playValletta='+JSON.stringify(manifest)+'</script></head>').replace('</small>','</small>'+credit))
+for(const file of ['walk.geojson','peninsula.json','blocks.json','licenses.txt','landmarks.txt'])
+  await copyFile('public/'+file,out+'/'+file)
+const notes=await readFile('public/sources.txt','utf8')
+await writeFile(out+'/sources.txt',notes+'\nWEB EDITION\nPlay Valletta uses resized WebP copies, preview tiles and selected detail crops. Original filenames and author credits above correspond by image key. Image derivatives retain their respective source licences. Full originals and model code are available at https://github.com/philipmeng/play-valletta\n')
+await writeFile(out+'/.nojekyll','')
+const stats=async path=>(await stat(out+'/'+path)).size
+const sum=async names=>(await Promise.all(names.map(stats))).reduce((a,b)=>a+b,0)
+const baseKeys=entries.slice(keys.length).filter(k=>!['opera4','barrakka-gallery','barrakka-battery-15'].includes(k))
+const sizes={originals,pixels,preview:sheet.length,shared:await sum(baseKeys.map(k=>files[k].file)),media:await sum((await readdir(out+'/media')).map(k=>'media/'+k))}
+console.log('Web image measurements (bytes, original pixel count)',JSON.stringify(sizes))

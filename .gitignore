@@ -14,3 +14,7 @@ web-dist/
 /Valletta on Foot.html
 /Play Valletta.html
 /*.html.tmp
+# Unused local research thumbnails (the game uses the credited originals).
+/planning/references/opera*.jpg
+/planning/references/parliament*.jpg
+/planning/references/theatre.jpg

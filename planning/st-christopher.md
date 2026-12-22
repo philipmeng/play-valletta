@@ -1,0 +1,33 @@
+# From St George’s Square to the Archbishop’s Palace
+
+Choose **City map → St Christopher Street to the Archbishop’s Palace** or use `?walk=st-christopher`. The walk covers 489.32 m in 25 stages. It shares the descent of [Republic Street](peninsula.md) through Casa Gaspe. At Messina Palace it turns toward Marsamxett. After the Strait Street crossing, it visits Palais Le Brun and Palazzo Carafa on opposite sides of the junction with Old Bakery. Turn at the fountain to reach the portico of the [Archbishop’s Palace](archbishop-palace.md).
+
+The route is optional. A movement key or the thumbstick hands control back to the player. Bull Street, the rest of Old Bakery and both sides of the Strait Street crossing remain open. The stairs on Bull Street follow [way 27062721](https://www.openstreetmap.org/way/27062721). The 22 treads are estimated from the fall across the first 12.84 m. A smooth walking surface runs through them. All of this work stays inside the existing Valletta boundary.
+
+## What the photographs establish
+
+| Position on foot | Visible evidence | Limits |
+| --- | --- | --- |
+| From Republic to Strait, west | [Hotel and uphill houses](barrister.md). The continuous wall steps down in five sections. At 57 the glass door is set back, with grilles and three stacked dark galleries. | The hotel photographs are undated. The scaffolded view in the album is a different house below Strait. |
+| From Republic to Strait, east | [St Catherine’s monastery](mysterium.md). Panek’s May 2025 corner view and [Tiny Malta’s August 2026 feature](https://tinymalta.com/2026/08/15/mysterium-fidei-valletta/) show the corner, the hanging museum sign and a smaller door within the arch. | The arcade behind the door is compressed. The signboard uses reconstructed artwork. |
+| Number 139, the arched doors and Paul’s Store | The [east frontage study](christopher-east.md) relates the 2024 entrance view to [the VBL elevation](https://vbl.com.mt/wp-content/uploads/2020/04/3_St.Chris-facade.jpg), 2017 shop and gallery photos and the former music hall. | Recess depth and upper changes shown on proposed drawings are estimates. The historic lettering does not establish present trading. |
+| Across from numbers 132–139 | [The downhill view in VAL 178](https://www.buildingsofmalta.com/valletta-triq-san-kristofru) shows the distant projection of several galleries. The street widths follow the footprints and the crossfall follows the terrain survey. | This is the least certain side. The doors and gallery cadence use nearby examples. [PR Luggage Storage](https://luggagestoragemalta.mt/terms-of-service/) gives 128A Old Bakery as its address. The precise entrance has not been identified in a clear street photograph. |
+| Old Bakery, number 101 | [The full façade](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/58/c5/a8/caption.jpg?h=1100&s=1&w=1100), [entrance](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/d8/e4/d4/caption.jpg?h=1600&s=1&w=1600) and [side view](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/4c/76/00/caption.jpg?h=1100&s=1&w=1100) show the two short black galleries, long upper gallery, wrought iron, open leaves, sign and plaque. | The hotel’s offset from the corner follows the [mapped position](https://www.openstreetmap.org/node/10743437736) and apparent width in photographs. The date of each photograph is unconfirmed. The vestibule, borrowed gallery reflections and doors to either side are interpretations. |
+| Old Bakery, Palazzo Carafa | [The exterior published on 19 July 2026](https://theshiftnews.com/2026/07/19/curia-property-to-become-court-house-extension-through-multi-million-euro-lease/) shows the curved balcony, engaged columns, dark double doors, white railings, Di Carafa lettering and closed green doors. It agrees with the [earlier view](https://commons.wikimedia.org/wiki/File:Palazzo_Carafa_3.jpg). | The July date is a publication date. The October 2017 photograph shows an earlier open configuration. The restaurant marker on St Christopher and the Black Pig pin are insufficient evidence for a second storefront. |
+| Palazzo Carafa around the corner | [The teal gallery](https://commons.wikimedia.org/wiki/File:Palazzo_Carafa_5.jpg) and [pale shutters](https://commons.wikimedia.org/wiki/File:Palazzo_Carafa_8.jpg) show the consoles, paired balconies and longer railing against the falling grade. | These March 2017 photographs establish the sequence more reliably than the individual widths. The ends of the block and the houses opposite are less certain. |
+| Fountain and Old Mint | [The street and fountain study](old-mint-fountain.md) compares the curved stone screen, dry bowl and shrine to three different photographs. | The 17 sections of Old Mint follow roof samples. Individual colours and addresses need an up-to-date survey. |
+
+## Comparison views
+
+The new street-detail group contains 13 viewpoints. Each supports a second angle via `&near=1`.
+
+- `?view=christopher-descent`, `?view=barrister`, `?view=mysterium-fidei`
+- `?view=japanese-bistrot`, `?view=christopher-arches`, `?view=pauls-store`
+- `?view=palais-le-brun`, `?view=di-carafa`, `?view=palazzo-carafa`
+- `?view=carafa-gallery`, `?view=carafa-shutters`, `?view=mint-fountain`, `?view=old-mint-descent`
+
+## Provenance and checks
+
+The ten added files are original Wikimedia Commons photographs. The [inventory](street-photo-sources.json) records the file, author, date, licence, source URL and SHA-256 for each. Credits also ship in [sources.txt](../walk/public/sources.txt). The five Carafa photographs by Continentaleurope are [the open doorway](https://commons.wikimedia.org/wiki/File:Palazzo_Carafa_(Malta)_07.jpg), the lettering, the [portal](https://commons.wikimedia.org/wiki/File:Palazzo_Carafa_7.jpg), the teal gallery and the shutters. Their in-scene samples are perspective corrected, cropped, tinted and in places isolated by brightness under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The other five photographs and their licences are detailed in the Barrister and fountain studies. The restaurant, hotel and editorial photos linked for comparison remain external.
+
+Street plans use © OpenStreetMap contributors under ODbL. Elevation samples are from the Malta Planning Authority 2018 survey under CC BY 4.0. The two perpendicular edges share the palace shell and keep their door returns clear. On St Christopher the hotel roof meets the first two bays on Strait Street while the Republic Street side keeps its existing display recess. The guide checks forward and reverse travel at 8×. The geometry tests check the texture reached from each doorway, stepped pavement, unbroken collision lines and visibility of the two shop signs.

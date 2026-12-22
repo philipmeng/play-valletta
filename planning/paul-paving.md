@@ -1,0 +1,9 @@
+# St Paul Street between Melita and St John
+
+[The paving model](../walk/src/paulPaving.js) follows the north wall of [way 404358695](https://www.openstreetmap.org/way/404358695) and the opposite W5 wall. The two kerbs converge slightly downhill. Each ends at its own corner. The mesh follows the current terrain profile, and walking uses that same continuous slope.
+
+[Rhododendrites’ 17 October 2023 photograph](https://commons.wikimedia.org/wiki/File:St._Paul_St._in_Valletta_(70318).jpg) looks uphill from St Peter of Alcantara. The stepped footway on the left runs beside a continuous pale kerb. The short black speed hump crosses the through lane and leaves a gap beside the parked cars. [VAL 1678, May 2023](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/0acaa6e9-e160-4e9f-86ba-eafa555e9ec6/VAL+1678.jpg) confirms the line of parked vehicles on the other side when looking downhill.
+
+The [Kir Royal exterior](https://img05.restaurantguru.com/r528-Kir-Royal-Cafe-exterior-2024-08.jpg) shows the worn rectangular paving and iron covers near the top. An [uphill-end view](https://img05.restaurantguru.com/ra84-view-P-2022-10-2.jpg) shows green parking corners near the first green timber galleries. The files carry August 2024 and October 2022 labels respectively. Neither establishes a capture date. These views inform geometry only. The asphalt repeats the unobstructed ground sample already used on other streets from [Marie-Lan Nguyen’s 5 May 2012 photograph](https://commons.wikimedia.org/wiki/File:Republic_Street_Valletta_n2.jpg), CC BY 2.5.
+
+Footway widths of 1.16 m and 1.44 m, tread spacing, covers, individual bay marks and the position of the hump near x = 325.14 are estimates from the visible proportions. The draw surface rises about 12 mm above the road datum under the cars. The step lips rise to about 117 mm above the smooth footpath. These additions do not change the collision map.

@@ -1,0 +1,31 @@
+# Triq Santa Luċija from Old Bakery to Old Mint
+
+The west face of way 730429467, edge 1, runs 52.95 m downhill. The east face of 730429487, edge 3, runs 54.25 m uphill. The model measures openings from the start of each corresponding OSM edge. Each entrance has a local threshold. The upper floors stay horizontal over groups of bays as the street climbs approximately 7 m.
+
+## What the photographs show
+
+- Panek's [14 May 2025 view uphill](https://commons.wikimedia.org/wiki/File:Triq_Santa_Lu%C4%8Bija_Legligin.jpg) shows the sequence of red openings at Legligin, the separate white arch and blue-black door, short timber gallery under a green shuttered window, air conditioner on a straight iron balcony and rounded galleries above. The [reverse view in Foodie Explorers](https://www.foodieexplorers.co.uk/wp-content/uploads/2026/04/Compress_20260405_190634_4156.jpg), in a [review published 23 July 2026](https://www.foodieexplorers.co.uk/legligin-restaurant-valletta-review/), confirms the folded leaves, barrel, glazed cream door and wall menus. The day of capture is uncertain. The [Michelin listing](https://guide.michelin.com/en/malta-south-eastern-region/valletta/restaurant/legligin) gives 116–119 St Lucia Street. The model keeps the four thresholds separate at 37.68, 42.13, 45.11 and 47.70 m on the east wall. Their exact spacing is estimated from perspective.
+- [Panek's 14 May 2025 view toward Old Mint](https://commons.wikimedia.org/wiki/File:Triq_Santa_Lu%C4%8Bija_przy_Triq_iz-Zekka.jpg) locates the iron grille, stepped stone door surround, fluted corbels under the two projecting bays, lower steel window and paired stone balustrades. His [intersection view](https://commons.wikimedia.org/wiki/File:Skrzy%C5%BCowanie_Triq_Santa_Lu%C4%8Bija_z_Triq_iz-Zekka.jpg) looks across Old Mint. Those signs and the shutter on that side belong to the adjoining street.
+- Continentaleurope's September 2017 photographs [VLT 08](https://commons.wikimedia.org/wiki/File:Prominent_buildings_in_Valletta,_VLT_08.jpg), [09](https://commons.wikimedia.org/wiki/File:Prominent_buildings_in_Valletta,_VLT_09.jpg), [11](https://commons.wikimedia.org/wiki/File:Prominent_buildings_in_Valletta,_VLT_11.jpg) and [12](https://commons.wikimedia.org/wiki/File:Prominent_buildings_in_Valletta,_VLT_12.jpg) establish the dark stacked timber cases opposite, long green gallery over the pale one, two flagstaffs and upper iron bows. The older shop sign and blue shutters at 116 were superseded by the red frontage. An [undated evening view](https://img05.restaurantguru.com/r42a-Kamy-Cocktail-Bar-Valletta-facade.jpg) shows the opposite arch, galleries and projecting lamp. The Legligin sign and timber cases identify the sightline. The image filename alone would be misleading.
+- The [national heritage inventory, entry 00560](https://schmalta.mt/wp-content/uploads/2023/08/00560.pdf) identifies the Sacred Heart of Jesus niche. Buildings of Malta [VAL 102–103](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/51c41eef-ea0e-4f73-bdb5-700e7d662039/2+VAL+102%2B103+%28ss%29.jpg) from January 2016 and [VAL 1744](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/ad4f6a81-bc86-4774-8f12-f0d64d9d0d4c/VAL+1744.jpg) and [1745](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/281d4fcb-b989-4b9e-b602-b82e53ce3452/VAL+1745.jpg) from November 2023 show the rounded balcony, corner cornices and alignment of the gallery floors. The model wraps 1.51 m onto Old Bakery. Its deck is at −0.96 m in the simulation's local datum. The relief uses a photograph inside a geometric arch with separate fluted columns and a curved rail. The placement of the low plaque on the St Lucia side is approximate.
+- Wine O’Clock's [licence address](https://www.mta.com.mt/en/file.aspx?f=33411#page=50) was 49 Old Bakery Street. [GuideMeMalta](https://www.guidememalta.com/en/it-s-wine-o-clock-the-newest-hangout-for-wine-lovers-in-the-city) describes its relationship to Legligin. [Iber & Co](https://iberandco.com/taberna-en-valletta/) lists the Old Bakery address. The street corner is shared with the Old Bakery model. No extra wine bar was placed next to the white arch.
+
+## Image use and limits
+
+The game uses four photographs on specific surfaces. Panek's two views above supply the sign, textile, shutter, gallery panel, steel window and grille, under keys `lm-legligin` and `lm-lower`. VPDigital's [24 September 2020 carving](https://commons.wikimedia.org/wiki/File:SHJ_Valletta.jpg) supplies `lm-heart`. Pygar1954's [12 October 2019 inscription](https://commons.wikimedia.org/wiki/File:Nicpmi-00560-3_valletta_niche_sacred_heart_of_jesus.jpg) supplies `lm-plate`. All four are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Texture coordinates select and perspective-correct parts of each original in memory. The two carved details are projected onto curved surfaces. Other linked photographs were inspected as references only.
+
+The survey contains isolated 45–62 m roof samples that conflict with the photographs. The west and east roof profiles use grouped heights and align with adjacent models at Old Mint at respectively +2.74 and −0.12 m and with the tall east Old Bakery corner at +19.05 m. The lower west wall is only partly visible behind foreground buildings and parked cars. Opening positions, upper lights, colours and rail lengths there are interpolated. The closed doors terminate in shallow recesses. Interiors, occupants and menu text are not reconstructed.
+
+## Views and checks
+
+Camera values are local x, z, yaw and pitch in radians.
+
+| View | Pose |
+| --- | --- |
+| Looking uphill past the shutters and barrel | 426, −132, 0.903, 0.142 |
+| Cream door and red fascia | 426.59, −125.83, 0.356, 0.077 |
+| Sacred Heart over Old Bakery | 425.26, −106.5, −0.629, 0.801 |
+| Projecting stone bays and formal doorway | 424.37, −143.18, −0.404, 0.423 |
+| Timber galleries on the west | 430, −128.49, 2.74, 0.658 |
+
+The isolated two-face check returned 216 backing hits across 24 openings, valid image coordinates for all four sources and no obstructing surfaces on 34,955 accessible samples at 0.125 m spacing. The shrine sightline hits the carving. Shared street furniture and the adjacent models still require a full-scene pass.

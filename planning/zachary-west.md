@@ -1,0 +1,37 @@
+# St Zachary Street, South Street to the approach to Melita
+
+The six façades in [zacharyWest.js](../walk/src/zacharyWest.js) run 50.66 m along the north side of Triq San Żakkarija. In the eastward views toward St John's, they stand on the left. Postal numbers decrease along this walk. The study stops at x 219.67, where the separate Melita corner lot 547689937 begins. The [existing Capri Caffè and Opera Antiques wall](south-photos.md) faces South Street, on edge 0 of 547689919. All six new walls face Zachary.
+
+## Street photography
+
+Three views from [Buildings of Malta's St Zachary survey](https://www.buildingsofmalta.com/valletta-triq-san-zakkarija) were inspected at 2500 × 1767. They are visual references only.
+
+* [VAL 1793, April 2024](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/8cf8259a-d4d6-4265-81f8-1e1cc139e4d9/VAL+1793.jpg) shows the South Street turn. Stepped limestone courses and a square corner pier frame three upper tiers. The near sash has a shallow white diamond rail, then an unrailed window above, followed by a high Juliet railing. Two projecting wooden cases are stacked in the middle. An open iron balcony and a pale wooden case continue past them. Deep shadow hides the shopfronts.
+* [VAL 1792, April 2024](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/7a3a9e40-0c02-484d-9b00-88b0dc477019/VAL+1792.jpg) shows the Gala script, white frame with a red pattern and yellow notices, metal scrolls over deep console blocks, cream-cased watch shop, lamp, bare flagstaff, orange Xiaomi blade, folded awnings, copper pipe and a black and ochre board offering gold buying and watch servicing. Orsay, the Swiss flag and Furla are on the right. The OSM consulate point falls inside the opposite row, so the point alone would put the flag on the wrong wall.
+* [VAL 1930, May 2025](https://images.squarespace-cdn.com/content/v1/5e4410d70a0716353828454e/1e856cd0-d00d-42cc-ab25-8009f1bf8b55/VAL+1930.jpg) confirms the left-hand row opposite Superdry. The white wall ends at a planter and three alarm cases, one labelled Next. The adjacent black canopy displays 53. Above it is a pale, shallow-arched louvred window. A narrow entrance separates the watch shop and Gala. Spiral feet and the pointed arches in the pale ironwork are especially clear where the central cream wooden gallery interrupts the longer balcony. Farther east the photo shows a dark case on two projecting supports, chunky turned stone balusters above it and a green wooden case with iron sides. The exterior plate and doorway under the latter align with VAL 1792.
+
+## Address and parcel fit
+
+| Plot and edge | Evidence and reconstruction |
+|---|---|
+| [547689919](https://www.openstreetmap.org/way/547689919) e1 | The [bank's registered address](https://www.bov.com/website-privacy-policy) is 58 Zachary. The [Times of Malta account](https://timesofmalta.com/article/new-bov-atm-in-zachary-street-valletta.247526) establishes an ATM on this street. [The mapped bank](https://www.openstreetmap.org/node/11591852868) at x 175.07 anchors the inset banking bay. Its details and the return of the adjoining HUGO shop are inferred. |
+| [547689920](https://www.openstreetmap.org/way/547689920) e1 | [VF Group](https://vfgroup.mt/hugo-to-valletta-press-release/) announced HUGO for 6 December 2023 and describes two floors, steel, red and white. [The local listing](https://www.fashyas.com/MT/Valletta/159008270621304/VFG-Valletta) gives 56–57. The [shop point](https://www.openstreetmap.org/node/11591847576) was checked in July 2025. The exact split of the display and entry across the boundary is an estimate. |
+| [547689921](https://www.openstreetmap.org/way/547689921) e3 | [Next at 54](https://vallettashopping.com/directory/business/next-valletta/) and its [mapped location](https://www.openstreetmap.org/node/11591817252), checked in November 2026, agree with the alarm case next to 53. The pale finish, short black metal rail and small planter follow the edge of the May 2025 photograph. The central entrance, window spacing and higher tiers are inferred. |
+| [547689927](https://www.openstreetmap.org/way/547689927) e1 | [GB Jewellers](https://gbjewellersmalta.com/contact/) names 53 as Micallef Watch Dealer, distinct from 154 Melita. The number and projecting slatted hood are photographed. Wording on the dark fascia is reconstructed. [Gala's branch list, July–August 2014](https://mbb.org.mt/wp-content/uploads/2024/02/Business-Agenda-Issue-19.pdf#page=38) locates it at 51. The survey photos confirm the script remained in 2024 and 2025. They do not establish current trading status. |
+| [547689932](https://www.openstreetmap.org/way/547689932) e1 | VAL 1792 and 1930 inform the cream and black shop and the projecting dark timber bay. The board's wording is readable. The small raised letters over the door remain unresolved, so the shop is depicted without an asserted name. |
+| [547689933](https://www.openstreetmap.org/way/547689933) e3 | Both dated views show a Xiaomi blade. [A 2021 MCCAA register](https://mccaa.org.mt/media/6950/trust-you-scheme-list-of-companies-151021.pdf#page=2) identifies Forestals Tech on this street. The blade's exact parcel, shop extent and present-day operation remain uncertain. |
+
+The 2018 Planning Authority DSM shows stronger roof lines around x 169–177, 185–193 and 203–209. The selected absolute levels, in walking order, are 18.215, 16.15, 18.29, 16.18, 19.10 and 16.59 m. The first retains the existing Capri roof, which was a 16.24 m shell measured above the mean of its ground samples. The front threshold grade stays near 2.1–2.2 m in the existing terrain. The roof heights follow the relative changes in the survey, with allowance for the local street datum. Shop dimensions, display contents and parts above the photo frames are estimates.
+
+## Textures and local checks
+
+The game reuses existing material samples. The near gallery contains two window samples per storey from Txllxt TxllxT's [6 October 2017 Ordnance Street view](https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Republic_Street_-_View_into_Ordnance_Street_along_Royal_Opera_House_Site.jpg). Further glazing uses the two sources [documented for the Melita return](melita-north.md). These photographic details remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No third-party retail images are bundled.
+
+An isolated run built the six actual lot rings with their original collision perimeters, shop openings and masonry heads. The 17 recesses passed 102 inward tests using 73 cm approach distance, eye heights 1.366 and 1.696 m, and three lateral positions each. Every first opaque hit lay inside its opening. Sampling four offsets across each opening at three depths placed all 204 points within the intended lot. All instance matrices, mesh vertices and checked texture coordinates were finite. The centre rays for these pairs landed on the new study within 11 m. The full street has other shops and pedestrians outside this isolated check.
+
+| View | Approach [x, z, yaw, pitch] | Detail |
+|---|---|---|
+| South Street corner and HUGO | [166.65, 63.5, −.484, .55] | [175.98, 61.63, −1.058, .465] |
+| Next | [179.84, 61.695, −.351, .237] | [188.827, 61.871, −1.218, .436] |
+| Long balcony and Gala | [191.55, 61.68, −.419, .631] | [198.082, 61.247, −.779, .254] |
+| Dark gallery and projecting blade | [198.461, 60.961, −.417, .484] | [209.611, 61.008, −.796, .265] |

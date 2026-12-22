@@ -1,0 +1,256 @@
+{
+  "type": "FeatureCollection",
+  "name": "Play Valletta · Game route",
+  "attribution": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright (ODbL 1.0). Via Geofabrik, 2026-12-16. Includes proposed crossings and editorial route selection. For game production planning only.",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "City Gate bridge via Republic Street and South Street",
+        "category": "walk",
+        "approx_plan_length_m": 268.6,
+        "osm_way_ids": [
+          1356962696,
+          1286866876,
+          1335583460,
+          24413565,
+          284364248
+        ],
+        "status": "proposed, verify on foot"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.5088112,
+            35.8959728
+          ],
+          [
+            14.5090725,
+            35.8961246
+          ],
+          [
+            14.5091361,
+            35.8961615
+          ],
+          [
+            14.509262,
+            35.8962296
+          ],
+          [
+            14.5094602,
+            35.8963563
+          ],
+          [
+            14.5098763,
+            35.8966223
+          ],
+          [
+            14.5102861,
+            35.896844
+          ],
+          [
+            14.5103302,
+            35.8967936
+          ],
+          [
+            14.51066,
+            35.8964173
+          ],
+          [
+            14.5107309,
+            35.8963268
+          ],
+          [
+            14.510867,
+            35.8961187
+          ],
+          [
+            14.5108843,
+            35.8960498
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Castille Square approach",
+        "category": "suggested crossing",
+        "approx_plan_length_m": 70.1,
+        "osm_way_ids": [
+          606084724
+        ],
+        "status": "proposed, verify on foot"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.5108843,
+            35.8960498
+          ],
+          [
+            14.5108879,
+            35.8958818
+          ],
+          [
+            14.511043,
+            35.8956655
+          ],
+          [
+            14.5112521,
+            35.895536
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Crossing at Castille",
+        "category": "walk",
+        "approx_plan_length_m": 6.3,
+        "osm_way_ids": [
+          1499591348,
+          1340302797
+        ],
+        "status": "proposed, verify on foot"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.5112521,
+            35.895536
+          ],
+          [
+            14.5112763,
+            35.8955101
+          ],
+          [
+            14.5112938,
+            35.8954905
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Across the pedestrian island",
+        "category": "suggested crossing",
+        "approx_plan_length_m": 28.3,
+        "osm_way_ids": [
+          691716019
+        ],
+        "status": "proposed, verify on foot"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.5112938,
+            35.8954905
+          ],
+          [
+            14.5114307,
+            35.8954311
+          ],
+          [
+            14.5115862,
+            35.8954052
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Garden entrance to harbour overlook",
+        "category": "walk",
+        "approx_plan_length_m": 92.9,
+        "osm_way_ids": [
+          1340302795,
+          22887817,
+          1447162837,
+          1499591353,
+          1329316177,
+          742608470
+        ],
+        "status": "proposed, verify on foot"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.5115862,
+            35.8954052
+          ],
+          [
+            14.5116692,
+            35.8954001
+          ],
+          [
+            14.5117164,
+            35.8953373
+          ],
+          [
+            14.5118816,
+            35.8951724
+          ],
+          [
+            14.5119543,
+            35.8951394
+          ],
+          [
+            14.5120949,
+            35.8950537
+          ],
+          [
+            14.5121447,
+            35.8950275
+          ],
+          [
+            14.5121869,
+            35.8949697
+          ],
+          [
+            14.5123047,
+            35.8949112
+          ],
+          [
+            14.5123348,
+            35.8948979
+          ],
+          [
+            14.5123537,
+            35.894891
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Final approach to the parapet",
+        "category": "modelled",
+        "status": "in-game endpoint"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.5123537,
+            35.894891
+          ],
+          [
+            14.512418421976074,
+            35.89486312083634
+          ]
+        ]
+      }
+    }
+  ]
+}

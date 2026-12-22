@@ -1,0 +1,82 @@
+{
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "bbox_WGS84_west_south_east_north": [
+    14.507,
+    35.894,
+    14.514,
+    35.899
+  ],
+  "building_relations_with_matching_member_way": 8,
+  "building_types": {
+    "apartments": 43,
+    "cathedral": 1,
+    "church": 8,
+    "construction": 1,
+    "government": 2,
+    "hotel": 1,
+    "kiosk": 3,
+    "office": 2,
+    "public": 1,
+    "retail": 10,
+    "roof": 12,
+    "ruins": 1,
+    "terrace": 1,
+    "yes": 133
+  },
+  "building_ways": {
+    "all_vertices_inside": 198,
+    "both": 1,
+    "building:levels": 26,
+    "building:material": 3,
+    "closed": 219,
+    "either": 26,
+    "height": 1,
+    "neither": 193,
+    "roof:shape": 10,
+    "ways": 219,
+    "with_tagged_entrance_vertex_inside": 10
+  },
+  "elevator_nodes": 1,
+  "entrance_nodes": 22,
+  "entrance_nodes_on_counted_building_ways": 14,
+  "entrance_types": {
+    "exit": 2,
+    "main": 2,
+    "yes": 18
+  },
+  "highway_types_all_ways": {
+    "corridor": 3,
+    "footway": 136,
+    "path": 5,
+    "pedestrian": 46,
+    "residential": 61,
+    "service": 109,
+    "steps": 30,
+    "tertiary": 22,
+    "unclassified": 1
+  },
+  "method": "Nodes inside inclusive bounds. Ways counted once if any referenced node is inside. Exclude building=no, entrance=no. Count nonempty tags. Relations separate. No deduplication across ways.",
+  "sha256": "4aa9af5d67bb51e165ff5a1d73f3764a867eddc0201907315b86157622d6be8c",
+  "source": {
+    "generator": "osmium/1.16.0",
+    "osmosis_replication_base_url": "https://download.geofabrik.de/europe/malta/updates",
+    "osmosis_replication_sequence_number": "5000",
+    "osmosis_replication_timestamp": "2026-12-16T21:21:18Z"
+  },
+  "step_way_incline_values": {
+    "(absent)": 7,
+    "down": 13,
+    "up": 10
+  },
+  "step_ways": {
+    "all_vertices_inside": 27,
+    "handrail": 19,
+    "incline": 23,
+    "ramp": 19,
+    "step_count": 18,
+    "surface": 20,
+    "ways": 30,
+    "wheelchair": 0,
+    "width": 0
+  }
+}
