@@ -10,7 +10,7 @@ Players can choose **Feedback** at launch, open **Send feedback** in the walking
 
 Run `node scripts/build-worker.mjs` from `walk/` after the web checks. Publish the resulting `worker-dist` as `dist`, with `client/` served as static assets and `server/index.js` as the Worker. The Sites manifest preserves the project ID and declares `"d1": "DB"` with no static-only setting. Copy `walk/server/drizzle/` to the hosting checkout's root `drizzle/` before packaging. The feedback schema is in `walk/server/db/schema.ts`. Keep previously deployed migrations unchanged.
 
-Configure `FEEDBACK_RECIPIENT` only as a server secret. Activate the destination once with [FormSubmit](https://formsubmit.co/help). The Worker forwards the message, topic and reference after saving. FormSubmit retains submissions for 30 days. The owner can inspect stored reports through Sites database tools even when email fails. A delivery status of `accepted` records a relay acknowledgment, not inbox delivery. Check `pending`, `activation`, `unconfirmed` and `rejected` rows separately. The local preview uses temporary SQLite data and skips the relay.
+Configure `FEEDBACK_RECIPIENT` only as a server secret. Activate the destination once with [FormSubmit](https://formsubmit.co/help). The Worker forwards the message and topic after saving. FormSubmit retains submissions for 30 days. The owner can inspect stored reports through Sites database tools even when email fails. A delivery status of `accepted` records a relay acknowledgment, not inbox delivery. Check `pending`, `activation`, `unconfirmed` and `rejected-*` rows separately. The local preview uses temporary SQLite data and skips the relay.
 
 ## Mobile update
 

@@ -62,9 +62,18 @@ test('only the first accepted submission triggers email and delivery state stays
   assert.equal(address,'https://formsubmit.co/ajax/owner@example.org')
   const sent=JSON.parse(request.body)
   assert.equal(sent.message,sample.message.trim())
+  assert.equal(sent.reference,undefined)
   assert.equal(sent._cc,undefined)
   assert.equal(sent._subject,'Play Valletta feedback · Problem')
   assert.equal(sqlite.prepare('SELECT delivery FROM feedback').get().delivery,'accepted')
+})
+test('mail diagnostics keep only a fixed category and no provider response text',async t=>{
+  const {env,sqlite,jobs,send}=fixture()
+  env.FEEDBACK_RECIPIENT='owner@example.org'
+  t.mock.method(globalThis,'fetch',async()=>Response.json({success:'false',message:'Open via a web server. Private data follows.'}))
+  await send()
+  await Promise.all(jobs)
+  assert.equal(sqlite.prepare('SELECT delivery FROM feedback').get().delivery,'rejected-200-origin')
 })
 test('mail relay timeouts and pending activation still leave a readable private report',async t=>{
   const {env,sqlite,jobs,send}=fixture()

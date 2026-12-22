@@ -30,15 +30,27 @@ async function sendNotice(env,id,topic,message){
   try{
     const kind={note:'Note',bug:'Problem',idea:'Idea'}[topic]
     const result=await fetch('https://formsubmit.co/ajax/'+env.FEEDBACK_RECIPIENT,{
-      method:'POST',redirect:'error',signal:AbortSignal.timeout(22000),
+      method:'POST',redirect:'error',signal:AbortSignal.timeout(28000),
       headers:{'Content-Type':'application/json',Accept:'application/json',
+        'User-Agent':'PlayValletta-Feedback/1.0 (+https://playvalletta.com/feedback)',
         Origin:'https://playvalletta.com',Referer:'https://playvalletta.com/feedback'},
       body:JSON.stringify({_subject:'Play Valletta feedback · '+kind,_url:'https://playvalletta.com/feedback',
-        _template:'table',_captcha:'false',topic:kind,message,reference:id})
+        _template:'table',_captcha:'false',topic:kind,message})
     })
     const answer=await result.json()
     if(result.ok&&(answer.success===true||answer.success==='true'))status='accepted'
-    else status=/activat|confirm/i.test(answer.message??'')?'activation':'rejected'
+    else{
+      // Store only a bounded reason code, never third-party response text.
+      const reason=String(answer.message??answer.error??'')
+      if(/activat|confirm/i.test(reason))status='activation'
+      else {
+        const category=[['web server|refer+er|origin','origin'],['captcha|bot|spam','filter'],
+          ['invalid|email address','address'],['limit|too many','limit'],['denied|blocked|forbidden','denied'],
+          ['post method|method=|request method','method'],['temporar|try again|unavailable','temporary']]
+          .find(([pattern])=>new RegExp(pattern,'i').test(reason))?.[1]??'other'
+        status='rejected-'+result.status+'-'+category
+      }
+    }
   }catch{
     // An interrupted request may already have reached the mail service.
     // Preserve the original in D1 without generating duplicate notifications.
