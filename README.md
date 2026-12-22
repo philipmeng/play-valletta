@@ -1,5 +1,7 @@
 # Play Valletta
 
+**[Play in your browser](https://play-valletta.philipmeng.chatgpt.site/)** · [Visit the noon salute](https://play-valletta.philipmeng.chatgpt.site/?view=salute)
+
 Explore Valletta, Malta, in a first-person 3D walking game built with Three.js. Walk freely from City Gate, join a guided walk on Republic Street or head to Upper Barrakka for the noon gun. Open a place name to compare its model with dated street photographs.
 
 Use **WASD** or the arrow keys to move, drag to look around, **Space** to jump and **G** to toggle the guide. The speed button goes up to 8×. The game also has touch controls. A WebGL 2 browser with hardware acceleration is required.
@@ -12,6 +14,7 @@ Use Node.js 22.19 or newer in the Node 22 line, and npm. This repository include
 cd walk
 npm ci
 npm run build:web
+npm run check:web
 npm run preview:web
 ```
 

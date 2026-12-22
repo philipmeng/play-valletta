@@ -42,7 +42,7 @@ A headless comparison used the same city, camera positions, 63° field of view a
 
 ## Hosting decision
 
-Use the existing Cloudflare-backed Sites project for the public game. This allows a versioned static release without introducing another hosting account. The source and the public site have separate release histories. Pushing to GitHub alone does not replace the live game.
+[Play Valletta](https://play-valletta.philipmeng.chatgpt.site/) runs on the existing Cloudflare-backed Sites project. This allows a versioned static release without introducing another hosting account. The source and the public site have separate release histories. Pushing to GitHub alone does not replace the live game.
 
 | Alternative | Fit |
 | --- | --- |
