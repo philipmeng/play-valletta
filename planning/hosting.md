@@ -58,11 +58,13 @@ A headless comparison used the same city, camera positions, 63° field of view a
 
 ## Hosting decision
 
-[Play Valletta](https://play-valletta.philipmeng.chatgpt.site/) runs on the existing Cloudflare-backed Sites project. This allows a versioned static release without introducing another hosting account. The source and the public site have separate release histories. Pushing to GitHub alone does not replace the live game.
+[Play Valletta](https://playvalletta.com/) runs on a Cloudflare-backed Sites project. Porkbun manages DNS for `playvalletta.com`. Keep both root A records and the verification TXT records in sync with the project's custom domain settings. The [original Sites address](https://play-valletta.philipmeng.chatgpt.site/) serves the same release. The browser keeps saved progress and preferences separately for each address.
+
+The source and the public site have separate release histories. Pushing to GitHub alone does not replace the live game.
 
 | Alternative | Fit |
 | --- | --- |
-| [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) | Preferred independent option if direct control of caching or a custom domain becomes important. Cloudflare lists static requests as free and unlimited. Those terms apply to its own service. Check the managed host’s terms separately. |
+| [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) | Preferred independent option if direct control of caching becomes important. Cloudflare lists static requests as free and unlimited. Those terms apply to its own service. Check the managed host’s terms separately. |
 | [Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/) | The build is below the 25 MiB individual file limit. Upload the static directory or build from Git with the root set to `walk`, the command `npm run build:web && npm run check:web` and the output `web-dist`. |
 | [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | Straightforward fallback for this public repository. The site fits the 1 GB published size limit. The 100 GB/month soft bandwidth limit makes long, image-heavy visits worth monitoring. Use a dedicated publishing branch with the contents of `web-dist` at its root and retain `.nojekyll`. |
 

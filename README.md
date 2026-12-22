@@ -1,6 +1,6 @@
 # Play Valletta
 
-**[Play in your browser](https://play-valletta.philipmeng.chatgpt.site/)** · [Take the 30-stop guided walk](https://play-valletta.philipmeng.chatgpt.site/?walk=grand-tour) · [Visit the noon salute](https://play-valletta.philipmeng.chatgpt.site/?view=salute)
+**[Play at playvalletta.com](https://playvalletta.com/)** · [Take the 30-stop guided walk](https://playvalletta.com/?walk=grand-tour) · [Visit the noon salute](https://playvalletta.com/?view=salute)
 
 Explore Valletta, Malta, in a first-person 3D walking game built with Three.js. Walk freely from City Gate, take the 2.82 km guided tour through the cathedral district, St George’s Square and Fort St Elmo, or take the 473 m short walk to Upper Barrakka for the noon gun. Open a place name to compare its model with dated street photographs.
 
