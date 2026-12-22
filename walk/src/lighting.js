@@ -37,8 +37,17 @@ export function movingShadows(renderer,w,mobile){
   const black=new T.MeshBasicMaterial({color:0,fog:false,toneMapped:false,side:T.DoubleSide,depthTest:false})
   const ao=pavingOcclusion(w,mobile),streets=streetMask()
   light.layers.set(2)
+  // The pedestrian batches use world-space instance matrices. Keep a small
+  // read-only render list for this second camera without reparenting them or
+  // traversing all the street and building meshes a second time per frame.
+  const walkers=new T.Scene()
+  walkers.matrixWorldAutoUpdate=false
+  walkers.overrideMaterial=black
   for(const obj of scene.children){
-    if(obj.isInstancedMesh&&obj.name.startsWith('Pedestrians')&&!obj.name.endsWith('shadow'))obj.layers.enable(2)
+    if(obj.isInstancedMesh&&obj.name.startsWith('Pedestrians')&&!obj.name.endsWith('shadow')){
+      obj.layers.enable(2)
+      walkers.children.push(obj)
+    }
   }
   const ground=[w.mats.paving,w.mats.street,w.mats.gardenStone,w.mats.gallerySetts,scene.getObjectByName('City Gate • cut limestone and bridge paving')?.material]
   for(const mat of ground.filter(Boolean)){
@@ -81,9 +90,7 @@ export function movingShadows(renderer,w,mobile){
     const cached=renderer.shadowMap.needsUpdate
     renderer.shadowMap.needsUpdate=false
     renderer.setRenderTarget(target);renderer.setClearColor(0xffffff,1)
-    scene.overrideMaterial=black
-    renderer.render(scene,light)
-    scene.overrideMaterial=null
+    renderer.render(walkers,light)
     renderer.setRenderTarget(null);renderer.setClearColor(bg,alpha)
     renderer.shadowMap.needsUpdate=cached
   }

@@ -2,9 +2,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
-#loader{font:500 56px var(--serif)!important;letter-spacing:-.035em}
-#loader progress{width:144px}
-#loader small{font:16px Inter,sans-serif;letter-spacing:0}
+#loader{font:500 clamp(48px,8vw,78px)/1 var(--serif)!important;letter-spacing:-.035em}
+#loader .maker strong{font-size:1.1em}
+#loader small{font-size:14px}
 #game{touch-action:none;cursor:grab}
 #game.held{cursor:grabbing}
 #ui,#shade,#flash{position:fixed;inset:0;pointer-events:none}
@@ -205,7 +205,9 @@ article p{font-size:13px;line-height:1.5;margin:6px 0;color:#415758}
 #detailList section h3{margin:0;padding:12px 7px 6px;font:500 12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#785d3b}
 #detailList section+section{border-top:1px solid #17383d24;margin-top:8px}
 .detailSpot{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:14px;width:100%;padding:7px;text-align:left;border-radius:12px}
-.detailSpot img{width:76px;height:53px;object-fit:cover;border-radius:7px}
+.detailThumb{display:block;width:76px;height:53px;overflow:hidden;border-radius:7px;background:#e6e6d9}
+.detailThumb canvas{display:block;width:100%;height:100%}
+.detailMore{width:100%;min-height:44px;margin-top:6px;border-radius:12px;background:#17383d0d;font-size:13px;overflow-anchor:none}
 .detailSpot small{display:block;margin-top:4px;color:#50696a}
 .detailSpot:hover{background:#e6e7d9}
 .detailSpot svg{width:18px;color:#88704f}
@@ -294,3 +296,40 @@ article p{font-size:13px;line-height:1.5;margin:6px 0;color:#415758}
   .mapgrid>div:first-child{max-width:min(100%,68dvh);justify-self:center;width:100%}
 }
 
+
+/* A single reading strip above the controls. It opens the whole itinerary. */
+#tourCard{position:fixed;bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 72px);left:50%;translate:-50% 0;width:min(425px,calc(100vw - 40px));display:grid;justify-items:start;text-align:left;gap:3px;padding:13px 41px 14px 18px;border:1px solid #ffffff38;border-radius:17px;background:rgba(13,37,41,.86);box-shadow:0 3px 15px #0f20221f;color:#fffdf3;overflow:hidden}
+#tourCard:hover{background:#102f34ed}
+#tourCard svg{position:absolute;right:13px;top:calc(50% - 9px);width:18px;height:18px}
+#tourCard strong{font:500 26px/1.04 var(--serif);letter-spacing:-.018em}
+#tourMeta{font:500 11px/1.3 Inter,system-ui,sans-serif;color:#f4dba8;letter-spacing:.075em;text-transform:uppercase}
+#tourNote{font:400 13px/1.42 Inter,system-ui,sans-serif;color:#fffdf0ef;margin-top:3px}
+#tourNote:empty{display:none}
+#tourLine{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#f2cc8a;transform-origin:0 50%}
+.tourList{max-width:640px;margin:auto;padding:2px 1px 14px}
+.tourList p{font-size:14px;line-height:1.5;margin:0 0 10px}
+.tourStop{width:100%;text-align:left;display:grid;grid-template-columns:30px 1fr auto;border-top:1px solid #19363826;padding:13px 8px;gap:8px}
+.tourStop b{font-size:12px;color:#954b39;font-variant-numeric:tabular-nums}
+.tourStop small{font-weight:400;color:#49686a;white-space:nowrap}
+.tourStop:hover,.tourStop:focus-visible{background:#e3ece4}
+#landmarkList>#mapShort{background:#e2eae1;color:#174441}
+@media(max-width:850px),(pointer:coarse){
+  #tourCard{bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 123px);padding:11px 32px 12px 14px}
+  #tourCard strong{font-size:23px}
+  #tourCard svg{right:10px}
+  #tourNote{font-size:12px}
+}
+@media(max-width:560px){
+  #hud:has(#tourCard:not([hidden])) #nav{bottom:auto;top:calc(var(--edge) + env(safe-area-inset-top) + 75px)}
+  #tourCard{bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 94px);width:calc(100vw - 36px)}
+  #hud:has(#tourCard:not([hidden])) #stick{width:85px;height:85px}
+  #hud:has(#tourCard:not([hidden])) #auto{width:42px;padding:0}
+  #hud:has(#tourCard:not([hidden])) #auto span{display:none}
+  #hud:has(#tourCard:not([hidden])) #salute{bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 48px);right:18px;height:38px}
+}
+@media(max-height:490px) and (orientation:landscape){
+  #tourCard{bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 56px);width:min(48vw,420px);padding:8px 30px 9px 12px}
+  #tourCard strong{font-size:21px}
+  #tourNote{font-size:11px;line-height:1.25}
+  #hud:has(#tourCard:not([hidden])) #salute{max-width:21vw;right:15px;line-height:1.15;white-space:normal;padding:0 5px}
+}

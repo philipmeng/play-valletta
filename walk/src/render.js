@@ -232,9 +232,9 @@ export async function initRenderer(canvas,progress){
   resize();addEventListener('resize',resize)
   function draw(t,dt,active=true){
     if(adaptive&&active)setScale(adaptive(dt))
-    range(camera.position)
-    stream(camera.position)
     shadow()
+    range(camera.position,renderer.shadowMap.needsUpdate,camera)
+    stream(camera.position)
     skyTick(camera,t)
     for(const fn of w.callbacks)fn(t,dt)
     mask()

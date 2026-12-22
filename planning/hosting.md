@@ -28,7 +28,23 @@ The starting total excludes up to 0.13 MB of WOFF2 fonts, HTTP overhead and near
 
 These choices follow [MDN’s WebGL guidance](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices) on memory budgets, draw batching and smaller rendering buffers.
 
-## Rendering checks
+## Mobile release
+
+The second release keeps the source image sizes, crop coordinates and street geometry. It begins fetching the opening photograph, street atlas and two large normal maps alongside the game code. All 571 street previews use a single reusable upload canvas. The map opens with no street-detail rows until a player requests them. The initial 18 rows reuse the atlas and the search index covers all 716 viewpoints. Full images still load in the photo viewer.
+
+Run `node scripts/profile-web.mjs` from `walk/` for a headless geometry report. The following development comparisons were made on the same machine. Timing varies under load. They exclude real browser drawing, GPU compilation and phone hardware.
+
+| Check | Earlier implementation | Mobile update |
+| --- | ---: | ---: |
+| Compact district builder, two runs | 14.38–14.88 s | 10.76–12.15 s |
+| Peak JS heap sampled at batch boundaries | 701–782 MB | 209–219 MB |
+| City Gate, visible geometry buffers in a 390×844 view | 380 MB | 230 MB |
+| Republic Street at x = 222, same view | 171 MB | 105 MB |
+| Active pedestrian data sent for an update at City Gate | 1.86 MB | 0.148 MB |
+
+The buffer figures sum distinct attributes and index arrays in the camera frustum. They exclude shadow passes and textures. The previous build’s portrait figures were measured before the new frustum and shadow checks. With those checks alone, City Gate used 371 MB. Repacking just the vertices referenced by distant façades brought it to 230 MB with identical triangles. This trades roughly 30 MB of additional CPU cache in a five-view run for smaller GPU uploads. Both the original geometry and conservative shadow casters remain available. The full city still needs substantial memory.
+
+## Rendering checks for the first release
 
 A headless comparison used the same city, camera positions, 63° field of view and 16:9 viewport with the normal distance rules enabled in both runs. These counts measure triangles in the camera frustum before and after removing batches fully hidden by intervening walls. They do not measure GPU time, extra shadow passes or frames per second.
 

@@ -523,12 +523,20 @@ function instances(scene) {
   }
   const list=Object.values(batches);
   function begin() { for(const b of list)b.count=0; }
+  // emit() repacks nearby walkers from slot zero on every tick. Three keeps
+  // the full allocation, but only this prefix is drawn by either pass.
+  function upload(attribute,count) {
+    // A first allocation or skipped draw can leave the previous range queued.
+    attribute.clearUpdateRanges();
+    attribute.addUpdateRange(0,count*attribute.itemSize);
+    attribute.needsUpdate=true;
+  }
   function finish() {
     for(const b of list) {
       b.visible=b.count>0;
       if(!b.visible)continue;
-      b.instanceMatrix.needsUpdate=true;
-      b.instanceColor.needsUpdate=true;
+      upload(b.instanceMatrix,b.count);
+      upload(b.instanceColor,b.count);
     }
   }
   return {piece,limb,begin,finish};

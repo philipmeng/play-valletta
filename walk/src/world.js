@@ -92,7 +92,7 @@ export const photoRegions={
 }
 
 const shadeLift={'slp-door':.745,'pc-doors':.625,'sw-crest':.689,'prv-angle':.61,'pz-bronze':.625,'pz-shoulder':.993,'pz-reverse':.794,'zak-bow':.695}
-import {webAttribute} from './webQuality.js'
+import {WebBatch} from './webBatch.js'
 
 export function materials(loader=new T.TextureLoader()) {
   const out={}
@@ -229,15 +229,23 @@ export class World {
     const flat=mat===this.mats.flat
     const k=mat.id+':'+Math.floor((x+12)/65)+':'+Math.floor((z+28)/65)
     let b=this.chunks.get(k)
-    if(!b){b={m:mat,positions:[],normals:[],colors:[],uv:[],indices:[]};this.chunks.set(k,b)}
+    if(!b){
+      b=this.compact?new WebBatch(mat,flat):{m:mat,positions:[],normals:[],colors:[],uv:[],indices:[]}
+      this.chunks.set(k,b)
+    }
     const {position,normal,uv,color}=g.attributes
     if(!normal)g.computeVertexNormals()
     const normals=g.attributes.normal
-    const offset=b.positions.length/3, tex=mat.userData.uvScale
     const {p,n,rot,e,scale,normalMat,mat:matrix}=this
     matrix.compose(p.set(x,y,z),rot.setFromEuler(e.set(rx,ry,rz,'YXZ')),scale.set(sx,sy,sz))
     normalMat.getNormalMatrix(matrix)
     if(flat) this.color.set(m??0xd8be99)
+    if(this.compact){
+      b.append(g,this)
+      this.work+=position.count
+      return
+    }
+    const offset=b.positions.length/3, tex=mat.userData.uvScale
     for(let j=0;j<position.count;j++){
       p.fromBufferAttribute(position,j).applyMatrix4(matrix)
       n.fromBufferAttribute(normals,j).applyNormalMatrix(normalMat)
@@ -256,11 +264,15 @@ export class World {
   flush(){
     for(const b of this.chunks.values()){
       const g=new T.BufferGeometry()
-      for(const [name,data,size] of [['position',b.positions,3],['normal',b.normals,3],['color',b.colors,3],['uv',b.uv,2]]){
-        if(data.length)g.setAttribute(name,this.compact?webAttribute(name,data,size):new T.Float32BufferAttribute(data,size))
-        data.length=0
+      if(this.compact)b.finish(g)
+      else{
+        for(const [name,data,size] of [['position',b.positions,3],['normal',b.normals,3],['color',b.colors,3],['uv',b.uv,2]]){
+          if(data.length)g.setAttribute(name,new T.Float32BufferAttribute(data,size))
+          data.length=0
+        }
+        g.setIndex(b.indices);b.indices.length=0
       }
-      g.setIndex(b.indices);b.indices.length=0;g.computeBoundingSphere()
+      g.computeBoundingSphere()
       if(!Number.isFinite(g.boundingSphere.radius))throw new Error('Invalid coordinates in '+b.m.name)
       const mesh=new T.Mesh(g,b.m)
       mesh.castShadow=!b.m.transparent&&b.m.name!=='paving'&&b.m.name!=='street'

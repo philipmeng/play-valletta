@@ -88,14 +88,14 @@ function horizon(segments,x,y,z,levels){
   }
 }
 
-function hidden(group,x,y,z,levels){
+function hidden(group,x,y,z,levels,shadows){
   const {cx,cz,hx,hz,top,bottom,shadow}=group
   const dx=cx-x,dz=cz-z,ax=Math.max(0,Math.abs(dx)-hx),az=Math.max(0,Math.abs(dz)-hz)
   const near=Math.sqrt(ax*ax+az*az)
   if(near<ranges[0])return false
   // Keep all casters in the cached directional light footprint, including
   // the 11 m movement between shadow renders and the diagonal sun angle.
-  if(shadow&&near<153+.89*Math.max(Math.abs(top-y),Math.abs(bottom-y))&&
+  if(shadows&&shadow&&near<153+.89*Math.max(Math.abs(top-y),Math.abs(bottom-y))&&
     Math.abs(.625*dx+.781*dz)<88+.625*hx+.781*hz)return false
   const {up,down}=levels[near>ranges[3]?3:near>ranges[2]?2:near>ranges[1]?1:0]
   const high=Math.max(0,top-y+rise+.02)/near,low=Math.max(0,y-bottom+rise+.02)/near
@@ -140,25 +140,44 @@ export function webGeometry(w){
       walls(g,segments)
     if(!g.boundingBox)g.computeBoundingBox()
     const {min,max}=g.boundingBox
-    groups.push({mesh,cx:(min.x+max.x)/2,cz:(min.z+max.z)/2,
+    groups.push({mesh,box:g.boundingBox.clone().expandByScalar(.12),cx:(min.x+max.x)/2,cz:(min.z+max.z)/2,
       hx:(max.x-min.x)/2+move+.02,hz:(max.z-min.z)/2+move+.02,
       top:max.y,bottom:min.y,shadow:mesh.castShadow})
   }
   const levels=ranges.map(()=>({up:new Float32Array(bins),down:new Float32Array(bins)}))
   let lastX=Infinity,lastY=Infinity,lastZ=Infinity
-  const culled=[]
-  return function update(position,range){
+  const culled=[],visible=[],outside=[]
+  const frustum=new T.Frustum(),view=new T.Matrix4()
+  let lastShadows
+  return function update(position,range,shadows=true,camera){
     const {x,y,z}=position
-    if((x-lastX)**2+(z-lastZ)**2<move*move&&Math.abs(y-lastY)<rise)return
-    for(const mesh of culled)mesh.visible=true
-    culled.length=0
-    range(position)
-    lastX=x;lastY=y;lastZ=z
-    if(!Number.isFinite(y)||!segments.length)return
-    horizon(segments,x,y,z,levels)
-    for(const group of groups)if(group.mesh.visible&&hidden(group,x,y,z,levels)){
-      group.mesh.visible=false
-      culled.push(group.mesh)
+    // A camera turn can bring a long street back even if the eye hasn't moved.
+    for(const mesh of outside)mesh.visible=true
+    outside.length=0
+    const moved=!Number.isFinite(y)||(x-lastX)**2+(z-lastZ)**2>=move*move||Math.abs(y-lastY)>=rise
+    if(moved||lastShadows!==shadows){
+      for(const mesh of culled)mesh.visible=true
+      culled.length=visible.length=0
+      range(position)
+      lastShadows=shadows
+      if(!Number.isFinite(y))return
+      lastX=x;lastY=y;lastZ=z
+      if(segments.length)horizon(segments,x,y,z,levels)
+      for(const group of groups)if(group.mesh.visible){
+        if(segments.length&&hidden(group,x,y,z,levels,shadows)){
+          group.mesh.visible=false
+          culled.push(group.mesh)
+        }else visible.push(group)
+      }
+    }
+    // On the frames between sun-map updates we only need to draw what
+    // the eye can see. Keep all required casters when the light moves.
+    if(!camera||shadows)return
+    camera.updateMatrixWorld()
+    frustum.setFromProjectionMatrix(view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+    for(const {mesh,box} of visible)if(mesh.visible&&!frustum.intersectsBox(box)){
+      mesh.visible=false
+      outside.push(mesh)
     }
   }
 }

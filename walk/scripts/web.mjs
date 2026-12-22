@@ -51,7 +51,7 @@ async function compile(key,i){
     .webp({quality,effort:4,smartSubsample:!normal}).toBuffer()
   const full=await cached('full',()=>encode(source.clone(),limit,normal?88:street?80:84))
   const file=await media(key,full)
-  let detail=file
+  let detail=file,aspect
   if(street){
     let texture=full
     if(region){
@@ -61,10 +61,12 @@ async function compile(key,i){
       texture=await cached('crop',()=>encode(source.clone().extract(rect),1280,85))
       detail=await media(key+'-cut',texture)
     }
+    const dims=await sharp(texture).metadata()
+    aspect=Number((dims.width/dims.height).toFixed(4))
     const tile=await sharp(texture).resize(size,size,{fit:'fill'}).removeAlpha().raw().toBuffer()
     thumbs[i]={input:tile,raw:{width:size,height:size,channels:3},left:i%cols*size,top:Math.floor(i/cols)*size}
   }
-  files[key]={file,...(detail!==file?{detail}:{}),...(street?{tile:i}:{})}
+  files[key]={file,...(detail!==file?{detail}:{}),...(street?{tile:i,aspect}:{})}
 }
 let next=0
 await Promise.all(Array.from({length:Math.min(5,Math.max(2,availableParallelism()-1))},async()=>{
@@ -82,8 +84,11 @@ const html=await readFile(out+'/index.html','utf8')
 // Local filenames only. No third-party image service or analytics at runtime.
 // The opening photograph is also a required City Gate texture. Use its
 // fingerprinted URL for both so the browser only needs one copy.
-const splash=`<style>
-#loader{background:linear-gradient(#0d233655,#081d29aa 55%,#061924c9),url("./${files.bridge.file}") center/cover;color:#fff9ec;text-shadow:0 2px 14px #0a1e2299}
+// Start the largest critical resources while the program is in flight.
+const early=[files.bridge.file,atlas,files['rough-normal'].file,files['street-normal'].file]
+const hints=early.map(file=>'<link rel="preload" as="image" type="image/webp" href="./'+file+'">').join('')
+const splash=hints+`<style>
+#loader{background:linear-gradient(#0d23363d,#061c2bbf 48%,#071e2ab8),url("./${files.bridge.file}") center/cover;color:#fff9ec;text-shadow:0 2px 14px #0a1e2299}
 #loader .credit{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:20px;color:inherit;font:11px/1.6 system-ui;letter-spacing:.015em;text-underline-offset:3px}
 </style>`
 const credit='<a class="credit" href="./sources.txt" target="_blank" rel="noopener">City Gate · Matthew Axiak · CC BY-SA 4.0</a>'

@@ -37,6 +37,7 @@ function target(ref,from='index.html'){
 }
 
 const html=read(target('index.html')).toString()
+assert(html.includes('Created by <strong>Philip Meng</strong>')&&html.includes('a 20-year-old student at Stanford University'),'Missing loading-screen credit')
 assert(!/<base\b/i.test(html),'A base tag would override relative paths')
 const assets=new Set()
 for(const [,ref] of html.matchAll(/<(?:script|img|link)\b[^>]*?\s(?:href|src)\s*=\s*["']([^"']+)["']/gi)){
@@ -96,6 +97,7 @@ assert.equal(sheet.readUInt16LE(26)&0x3fff,cols*size,'Wrong atlas width')
 assert.equal(sheet.readUInt16LE(28)&0x3fff,Math.ceil(street.size/cols)*size,'Wrong atlas height')
 for(const key of expected){
   const {file,detail,tile}=files[key]
+  if(tile!==undefined)assert(files[key].aspect>0,'Missing preview aspect for '+key)
   assert.equal(tile,street.get(key),'Incorrect atlas tile for '+key)
   assert.equal(detail!==undefined,street.has(key)&&!!photoRegions[key],'Incorrect detail coverage for '+key)
   image(file,key)

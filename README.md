@@ -1,10 +1,12 @@
 # Play Valletta
 
-**[Play in your browser](https://play-valletta.philipmeng.chatgpt.site/)** · [Visit the noon salute](https://play-valletta.philipmeng.chatgpt.site/?view=salute)
+**[Play in your browser](https://play-valletta.philipmeng.chatgpt.site/)** · [Take the 30-stop guided walk](https://play-valletta.philipmeng.chatgpt.site/?walk=grand-tour) · [Visit the noon salute](https://play-valletta.philipmeng.chatgpt.site/?view=salute)
 
-Explore Valletta, Malta, in a first-person 3D walking game built with Three.js. Walk freely from City Gate, join a guided walk on Republic Street or head to Upper Barrakka for the noon gun. Open a place name to compare its model with dated street photographs.
+Explore Valletta, Malta, in a first-person 3D walking game built with Three.js. Walk freely from City Gate, take the 2.82 km guided tour through the cathedral district, St George’s Square and Fort St Elmo, or take the 473 m short walk to Upper Barrakka for the noon gun. Open a place name to compare its model with dated street photographs.
 
 Use **WASD** or the arrow keys to move, drag to look around, **Space** to jump and **G** to toggle the guide. The speed button goes up to 8×. The game also has touch controls. A WebGL 2 browser with hardware acceleration is required.
+
+Created by **Philip Meng**.
 
 ## Run locally
 

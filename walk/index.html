@@ -4,10 +4,14 @@
 <meta name="theme-color" content="#132f36"><title>Play Valletta · Malta</title>
 <meta name="description" content="Walk freely through Valletta in 3D, from City Gate and St George’s Square down Republic Street to Fort St Elmo, or visit the Barrakka Gardens and Hastings Gardens.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='64' fill='%23923d33' rx='13'/%3E%3Cpath fill='%23fffbef' d='m32 32-14-25 14 7 14-7-14 25 25-14-7 14 7 14-25-14 14 25-14-7-14 7 14-25-25 14 7-14-7-14Z'/%3E%3C/svg%3E">
-<style>body{margin:0;background:#15373d;color:#fff}#game{position:fixed;inset:0;width:100%;height:100%;display:block}#loader{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#14383c;color:#f8ecd4;font:20px Georgia,serif;z-index:90}#loader[hidden]{display:none}#loader progress{accent-color:#eace9a;height:4px;margin:16px 0}</style></head>
+<style>body{margin:0;background:#15373d;color:#fff}#game{position:fixed;inset:0;width:100%;height:100%;display:block}#loader{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#14383c;color:#f8ecd4;font:500 clamp(46px,8vw,74px)/1 Georgia,serif;z-index:90;text-align:center;padding:18px}#loader[hidden]{display:none}#loader .maker{font:400 clamp(14px,2vw,17px)/1.55 Inter,system-ui,sans-serif;letter-spacing:0;margin:16px 0 5px;color:#fff;text-wrap:balance}
+#loader .maker strong{font-weight:600}
+#loader progress{accent-color:#eace9a;height:5px;margin:20px 0 12px;width:min(64vw,240px)}
+#loader small{font:400 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:0}
+@media(max-height:360px){#loader .maker{margin:6px 0}#loader progress{margin:8px 0}}</style></head>
 <body>
 <canvas id="game" aria-label="Valletta walking simulation"></canvas>
-<div id="loader" role="status"><span>Play Valletta</span><progress value="4" max="100" aria-label="Loading Valletta"></progress><small>Opening the city</small></div>
+<div id="loader" role="status"><span>Play Valletta</span><p class="maker">Created by <strong>Philip Meng</strong>,<br>a 20-year-old student at Stanford University</p><progress value="4" max="100" aria-label="Loading Valletta"></progress><small>Opening the city</small></div>
 <div id="ui"></div>
 <script type="module" src="/src/main.js"></script>
 </body></html>

@@ -60,6 +60,11 @@ export function installUI(){
         <button id="pace" class="pill" title="Change speed (1, 2, 4 or 8)" aria-label="Change speed, currently 1×">1×</button>
         ${action('jump','jump','Jump (Space)')}${action('shot','camera','Take a photograph (C)')}${action('journal','book','Photo journal (J)')}
       </div>
+      <button id="tourCard" aria-label="Guided walk stops" hidden>
+        <span id="tourMeta"></span><strong id="tourName"></strong><span id="tourNote"></span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 4l6 6-6 6"/></svg>
+        <i id="tourLine"></i>
+      </button>
       <div id="tip"></div><div id="stick"><i></i></div>
       <button id="salute" class="bright" hidden>Watch the noon salute</button>
       

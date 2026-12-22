@@ -1,5 +1,13 @@
 # Play Valletta
 
+## Guided walk
+
+Choose **Guided walk** or open `?walk=grand-tour`. From City Gate, the 2.82 km route crosses St John’s Square, goes through the palace district and down Republic Street to Fort St Elmo. Follow the waterfront to Lower Barrakka, return through Merchants Street and Castille Square, and finish at the Upper Barrakka lookout over the Saluting Battery.
+
+The guide pauses at 30 stops. Tap the caption to see the itinerary and start at any stop. At 1× the full tour takes about 31 minutes. At 8× allow about five minutes including the stops. Move to leave the guide, drag to look around, and press **G** or tap **Resume tour** to join again on foot. The noon time signal is a single cannon shot. Choose **Watch the noon salute** at the rail to see it.
+
+For the original walk choose **City map → Short walk to Upper Barrakka** or use `?walk=barrakka`.
+
 ## New places to walk
 
 Take [the steps down St Lucia Street](../planning/lucia-paul.md) with `?walk=lucia-paul`. Look across from the sandwich counter to the gold letters above `?view=grano-aperitivo`, go through the café tables to `?view=paul-sacristy&near=1` and look up at the two statues on St Paul Street. Open the place name for the dated photographs. The same street is open in free roam.
@@ -164,7 +172,7 @@ Choose **City map → Merchants Street to Sacra Infermeria** for an 857 m walk f
 
 **Explore freely** starts at City Gate. The **City map** covers 76 street names inside Valletta. Search in English or Maltese, pan and zoom, then select the pavement to walk there. The numbered and lettered markers take you straight to a viewpoint. Open **Street details** to compare individual buildings with dated photographs. **Closer look** moves down to a second viewpoint.
 
-The original 473 m **Guided walk** leads to Upper Barrakka Gardens. The 708 m **Palace circuit** returns from the covered market by Treasury Street. The shorter **Lower Republic** walk in the map ends after 218 m at St Dominic Street. See the [peninsula notes](../planning/peninsula.md) for the model’s sources and limits, or [try a free walk](../planning/free-roam.md).
+The original 473 m **Short walk** leads to Upper Barrakka Gardens. The 708 m **Palace circuit** returns from the covered market by Treasury Street. The shorter **Lower Republic** walk in the map ends after 218 m at St Dominic Street. See the [peninsula notes](../planning/peninsula.md) for the model’s sources and limits, or [try a free walk](../planning/free-roam.md).
 
 ## Play the web edition
 

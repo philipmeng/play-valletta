@@ -1,5 +1,7 @@
+import {grandTour} from './grandTour.js'
+import {joinTour,tourLength,advanceTour,tourCard} from './tourGuide.js'
 import {mapTools,installMap,detailIndex} from './mapControls.js'
-import {photoFile} from './streetPhotos.js'
+import {installDetailChooser} from './detailChooser.js'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-ext-500.css'
 import '@fontsource/inter/latin-400.css'
@@ -129,7 +131,9 @@ async function main(){
     {button:'mapCounterguard',metres:171,key:'counterguard',start:481,route:counterguardWalk,name:'The St James Counterguard passages'},
     {button:'mapBarrakkaLane',metres:81,key:'barrakka-lane',start:490,route:barrakkaLaneWalk,name:'Battery Street to the Lascaris steps'}
   ]
-  const linkedWalk=!linkedView&&walks.find(s=>s.key===new URLSearchParams(location.search).get('walk'))
+  const walkKey=new URLSearchParams(location.search).get('walk')
+  const linkedWalk=!linkedView&&walks.find(s=>s.key===walkKey)
+  const linkedTour=!linkedView&&['grand-tour','barrakka'].includes(walkKey)
   const streetPlace=()=>locationAt({x:pos.x,z:pos.z,under:pos.under,yaw})
   function showWorks(on){
     w.siteWorks.set(on)
@@ -242,12 +246,16 @@ async function main(){
     'Old University':[645.7,111.5,6.11],'St Dominic’s Basilica':[762,99.6,6.573],
     'St Nicholas':[814,109.51,5.21],'No. 131':[850.21,99.8,3.11],
     'Sacra Infermeria':[941,175.6,6.32]}
+  let tour=null,tourResume=null,shortWalk=false
   const remaining=()=>access?access.at(-1).d-travel:0
   const line=()=>access?[pos,...access.filter(p=>p.d>travel)]:null
   function guide(on,path=null){
     const near=project(pos)
     if(on&&collision(pos,w.colliders)){notice('Step down to start the guide.');return}
     if(on&&!path&&near.d>=length-.2&&near.gap<.25){openMap();return}
+    if(!on&&tour)tourResume=tour.at-tour.offset
+    tour=null
+    $('tourCard').hidden=true
     access=null;destination=null;travel=0;itinerary=null
     if(on){
       if(path){
@@ -269,13 +277,17 @@ async function main(){
     auto=on;nextMap=0
     $('auto').innerHTML=icon(on?'pause':'play')+'<span>'+(on?(destination?'Stop':'Pause'):'Guided walk')+'</span>'
     title('auto',on?(destination?'Stop walking (G)':'Pause guided walk (G)'):'Start guided walk (G)')
+    if(!on&&tourResume!=null){
+      $('auto').innerHTML=icon('play')+'<span>Resume tour</span>'
+      title('auto','Resume guided walk (G)')
+    }
 
   }
   function begin(target){
     if(panel.open)panel.close()
     if(!playing){playing=true;$('intro').hidden=true;$('hud').hidden=false
       document.body.classList.add('playing')
-      if(linkedWalk||(linkedView&&target===linkedView)){
+      if(linkedWalk||linkedTour||(linkedView&&target===linkedView)){
         // A direct view loads before the browser grants audio playback.
         const enable=()=>{
           removeEventListener('pointerdown',enable)
@@ -287,6 +299,7 @@ async function main(){
       }else audio.setEnabled(sound)
       tipUntil=t+7
     }
+    tour=null;tourResume=null;shortWalk=false
     controlsReset();guide(false);jump.reset();$('jump').classList.remove('airborne')
     if(target){
       d=target.d;Object.assign(pos,{under:false},target.view??along(d));yaw=target.yaw;pitch=target.pitch;tipUntil=0
@@ -299,17 +312,61 @@ async function main(){
     if(!playing||collision(pos,w.colliders))return
     // Opening a comparison alone should leave Resume at the last walk.
     if(linkedView&&dist(pos,linkedView.view)<.01)return
-    write('position',{x:pos.x,z:pos.z,yaw,pitch,under:!!pos.under})
+    write('position',{x:pos.x,z:pos.z,yaw,pitch,under:!!pos.under,tour:tour?tour.at-tour.offset:tourResume})
     write('d',d)
   }
   function resume(){
-    if(saved){begin(saved);return}
+    if(saved){
+      begin(saved)
+      const at=read('position',null)?.tour
+      if(Number.isFinite(at)&&at>=0&&at<tourLength&&dist(pos,along(at,grandTour.path))<.8){
+        tourResume=at;guide(false)
+      }
+      return
+    }
     const a=along(saveD),b=along(saveD+6)
     begin(saveD>length-6?stops.at(-1):{d:saveD,yaw:Math.atan2(b.z-a.z,b.x-a.x),pitch:.05})
   }
   $('resume').hidden=saved?dist(saved.view,along(0))<.01&&Math.abs(angle(saved.yaw-.024))<.05:saveD<6
   tap('resume',resume);tap('enter',()=>begin())
-  tap('guide',()=>{begin();guide(true)})
+  function cityGuide(){
+    if(collision(pos,w.colliders)){notice('Step down to start the guide.');return}
+    const walk=joinTour(pos,w.colliders,tourResume)
+    if(!walk){openTour();return}
+    guide(true,walk.points)
+    tour=walk
+    travel=walk.at
+    itinerary=walk.stages
+    destination='Upper Barrakka Gardens · Grand Harbour'
+    $('auto').innerHTML=icon('pause')+'<span>Pause</span>'
+    title('auto','Pause guided walk (G)')
+    refreshHUD()
+  }
+  function startTour(at=0){
+    const view=along(at,grandTour.path)
+    const f=along(Math.min(tourLength,at+4),grandTour.path)
+    begin({view,d:project(view).d,yaw:Math.atan2(f.z-view.z,f.x-view.x),pitch:.07})
+    tourResume=at
+    cityGuide()
+  }
+  function toggleGuide(){
+    if(auto)guide(false)
+    else if(shortWalk)guide(true)
+    else cityGuide()
+  }
+  function startShort(){
+    begin(stops[0]);shortWalk=true;guide(true)
+    notice('Short walk · City Gate to Upper Barrakka')
+  }
+  function openTour(){
+    const rows=grandTour.stops.map((s,i)=>
+      '<button class="tourStop" id="leg'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+s.title+'</span><small>'+Math.round(s.d)+' m</small></button>').join('')
+    const minutes=Math.round(tourLength/(guideSpeed(pace)*60)+grandTour.stops.length*3/60)
+    present('Guided walk','<div class="tourList"><p>City Gate to Grand Harbour · '+(tourLength/1000).toFixed(2)+' km · about '+minutes+' min at '+pace+'×</p><p>Select a stop to start there. Move freely to leave the tour.</p>'+rows+'</div>')
+    grandTour.stops.forEach((s,i)=>tap('leg'+i,()=>startTour(Math.max(0,s.d-10))))
+  }
+  tap('tourCard',openTour)
+  tap('guide',()=>startTour())
   function startWalk(walk){
     const tour=walk.route(w.colliders)
     if(!tour){notice('The circuit is unavailable. Choose a street on the map.');return}
@@ -323,7 +380,7 @@ async function main(){
   }
   tap('circuit',()=>startWalk(walks[0]))
   tap('lower',()=>startWalk(walks[2]))
-  tap('auto',()=>guide(!auto))
+  tap('auto',toggleGuide)
   function selectPace(value){
     pace=value
     $('pace').textContent=pace+'×'
@@ -379,39 +436,27 @@ async function main(){
       const s=details[id]
       return '<button class="stop square" id="square'+i+'"><i>'+String.fromCharCode(65+i)+'</i><span>'+s.title+'<small>'+s.mt+'</small></span>'+icon('focus')+'</button>'
     }).join('')
-    const spots=buildingGroups.map(([street,rows])=>{
-      const group=rows.map(([i,caption])=>{
-        const s=details[i],src=globalThis.vallettaAssets?.[s.photo.key]??'./'+photoFile(s.photo.key)
-        return '<button id="spot'+i+'" class="detailSpot"><img loading="lazy" alt="" src="'+src+'"><span>'+s.title+'<small>'+caption+'</small></span>'+icon('focus')+'</button>'
-      }).join('')
-      return '<section><h3>'+street+'</h3>'+group+'</section>'
-    }).join('')
     // Use one list for the map, route links and handlers. Keep the
     // two original routes at the bottom, beside their landmark list.
     const walkButtons=walks.slice().reverse().map(({button,name,metres})=>
       '<button id="'+button+'">'+icon('walk')+name+' · '+metres+' m</button>').join('')
-    present('City map','<div class="mapgrid"><div>'+mapTools+'<div class="credits">'+quickLink+' · ODbL</div></div><div><p class="map-instruction" id="mapFeedback" role="status">Select a street to walk there, or choose a marker to jump to a viewpoint.</p><div class="viewTabs"><button id="landmarkTab" aria-pressed="true">Landmarks</button><button id="detailTab" aria-pressed="false">Street details</button></div><div id="landmarkList">'+walkButtons+'<div class="stops">'+squares+'<h3>City Gate to Upper Barrakka</h3>'+list+'</div><p class="credits">Distances follow the guided walk from City Gate.</p></div><div id="detailList" hidden><div class="mapSearch"><input id="shopName" type="search" placeholder="Find a building, shop or number" aria-label="Find a building, shop or number" autocomplete="off" aria-controls="detailMatches"><span id="detailCount" role="status"></span></div><div id="detailMatches">'+spots+'</div></div></div></div>')
+    present('City map','<div class="mapgrid"><div>'+mapTools+'<div class="credits">'+quickLink+' · ODbL</div></div><div><p class="map-instruction" id="mapFeedback" role="status">Select a street to walk there, or choose a marker to jump to a viewpoint.</p><div class="viewTabs"><button id="landmarkTab" aria-pressed="true">Landmarks</button><button id="detailTab" aria-pressed="false">Street details</button></div><div id="landmarkList"><button id="mapTour">'+icon('walk')+'Guided walk · '+grandTour.stops.length+' stops · '+(tourLength/1000).toFixed(2)+' km</button><button id="mapShort">'+icon('walk')+'Short walk to Upper Barrakka · 473 m</button>'+walkButtons+'<div class="stops">'+squares+'<h3>City Gate to Upper Barrakka</h3>'+list+'</div><p class="credits">Distances follow the short walk from City Gate.</p></div><div id="detailList" hidden><div class="mapSearch"><input id="shopName" type="search" placeholder="Find a building, shop or number" aria-label="Find a building, shop or number" autocomplete="off" aria-controls="detailMatches"><span id="detailCount" role="status"></span></div><div id="detailMatches"></div></div></div></div>')
     installMap(pos,yaw,now,auto&&!destination,line(),walkTo,m=>begin(m.target??stops[m.i]))
+    tap('mapTour',openTour);tap('mapShort',startShort)
     for(const walk of walks)tap(walk.button,()=>startWalk(walk))
     squareStops.forEach((id,i)=>tap('square'+i,()=>begin(details[id])))
     stops.forEach((s,i)=>tap('stop'+i,()=>begin(s)))
-    details.forEach((s,i)=>tap('spot'+i,()=>begin(s)))
-    const searchDetails=detailIndex(buildingGroups,details)
-    const searchBox=$('shopName'),matches=$('detailMatches')
-    function filterSpots(){
-      const found=new Set(searchDetails(searchBox.value))
-      details.forEach((_,i)=>{$('spot'+i).hidden=!found.has(i)})
-      for(const section of matches.children)section.hidden=!section.querySelector('button:not([hidden])')
-      $('detailCount').textContent=found.size===0?'No matches':found.size+' / '+details.length
-      $('detailCount').setAttribute('aria-label',found.size+' of '+details.length+' viewpoints')
-      matches.scrollTop=0
-    }
-    searchBox.oninput=filterSpots
-    searchBox.onkeydown=e=>{
-      if(e.key==='Enter'&&searchBox.value.trim())matches.querySelector('button:not([hidden])')?.click()
-    }
-    filterSpots()
+    let loadedDetails=false
     function switchViews(show){
+      if(show&&!loadedDetails){
+        const clear=installDetailChooser({
+          matches:$('detailMatches'),input:$('shopName'),count:$('detailCount'),
+          groups:buildingGroups,details,search:detailIndex(buildingGroups,details),
+          visit:begin,focus:icon('focus'),materials:w.mats,web:globalThis.playValletta
+        })
+        panel.addEventListener('close',clear,{once:true})
+        loadedDetails=true
+      }
       $('landmarkList').hidden=show;$('detailList').hidden=!show
       $('landmarkTab').setAttribute('aria-pressed',String(!show))
       $('detailTab').setAttribute('aria-pressed',String(show))
@@ -438,7 +483,7 @@ async function main(){
   function help(){
     const items=[['W A S D','Walk and sidestep'],['↑ ↓','Walk forward or back'],['← →','Turn left or right'],['R F','Look up or down'],['Shift','Run'],['Space','Jump'],['G','Start or pause the guide'],['1 2 4 8','Choose walking speed'],['M','City map and viewpoints'],['C J','Take a photo or open journal'],['H','Hide or show the controls'],['Esc','Close this panel or pause']]
     const rows=items.map(([k,msg])=>'<div><span>'+msg+'</span><div>'+k.split(' ').map(keycap).join(' ')+'</div></div>').join('')
-    present('Walking guide','<div class="inner"><p class="explain">Drag the scene to look around. Scroll to zoom. Use Space or the up-arrow button to jump. The speed button cycles from 1× to 8× for both manual and guided travel. On touchscreens, use the thumbstick to walk. Roam freely on the streets, in the arcades and across the squares. Select a street on the map to walk there. Guided walk joins the garden route on foot. Palace circuit starts in Republic Square and loops past the palace and food market. Lower Republic Street goes downhill from St George’s Square to St Dominic Street. Open City map to continue to Fort St Elmo, follow Old Theatre Street to St Paul’s or take St Christopher Street in either direction. The St Michael walk passes the old workshops on its way to Marsamxett. To get to Boat Street, take St Dominic Steps through the sally port beneath St Sebastian Street. The south walk on St Christopher Street crosses Merchants Street and descends to Lower Barrakka Gardens. Any movement key or the thumbstick returns control to you.</p><div class="keys">'+rows+'</div><div class="settings"><label>Render detail<select id="detail"><option value="0">Auto</option><option value="1">High</option><option value="0.78">Balanced</option><option value="0.58">Light</option></select></label><label>Steady camera<input id="steady" type="checkbox"></label><label>Show minimap<input type="checkbox" id="showmap"></label></div><p class="explain">Select a landmark name for a dated street photograph. Elsewhere, the street name opens the map. Look for three views in your photo journal. Your pictures and progress stay in this browser.</p><div class="credits">A 3D reconstruction using street photography of Valletta. Building dimensions and grades are estimates. Some shop displays and architectural details come from other locations in Valletta. See the full photographic credits and licences in Sources and data. '+quickLink+' · ODbL. Elevations adapted from Malta Planning Authority, 2018, CC BY 4.0. Materials by Poly Haven, CC0. <a href="'+(globalThis.vallettaCredits ?? './sources.txt')+'" target="_blank" rel="noopener">Sources and data</a></div></div>')
+    present('Walking guide','<div class="inner"><p class="explain">Drag the scene to look around. Scroll to zoom. Use Space or the up-arrow button to jump. The speed button cycles from 1× to 8× for both manual and guided travel. On touchscreens, use the thumbstick to walk. Roam freely on the streets, in the arcades and across the squares. Select a street on the map to walk there. Guided walk explores both Barrakka gardens, St John’s, the palace and Fort St Elmo. Tap the tour caption to choose a stop. G pauses or rejoins the tour. The 473 m short walk is on the map. Palace circuit starts in Republic Square and loops past the palace and food market. Lower Republic Street goes downhill from St George’s Square to St Dominic Street. Open City map to continue to Fort St Elmo, follow Old Theatre Street to St Paul’s or take St Christopher Street in either direction. The St Michael walk passes the old workshops on its way to Marsamxett. To get to Boat Street, take St Dominic Steps through the sally port beneath St Sebastian Street. The south walk on St Christopher Street crosses Merchants Street and descends to Lower Barrakka Gardens. Any movement key or the thumbstick returns control to you.</p><div class="keys">'+rows+'</div><div class="settings"><label>Render detail<select id="detail"><option value="0">Auto</option><option value="1">High</option><option value="0.78">Balanced</option><option value="0.58">Light</option></select></label><label>Steady camera<input id="steady" type="checkbox"></label><label>Show minimap<input type="checkbox" id="showmap"></label></div><p class="explain">Select a landmark name for a dated street photograph. Elsewhere, the street name opens the map. Look for three views in your photo journal. Your pictures and progress stay in this browser.</p><div class="credits">A 3D reconstruction using street photography of Valletta. Building dimensions and grades are estimates. Some shop displays and architectural details come from other locations in Valletta. See the full photographic credits and licences in Sources and data. '+quickLink+' · ODbL. Elevations adapted from Malta Planning Authority, 2018, CC BY 4.0. Materials by Poly Haven, CC0. <a href="'+(globalThis.vallettaCredits ?? './sources.txt')+'" target="_blank" rel="noopener">Sources and data</a></div></div>')
     $('detail').value=String(q);$('detail').onchange=()=>{q=Number($('detail').value);write('q',q);r.quality(q)}
     $('steady').checked=still;$('steady').onchange=()=>{still=$('steady').checked;write('still',still)}
     $('showmap').checked=showMap;$('showmap').onchange=()=>{showMap=$('showmap').checked;write('map',showMap);$('nav').hidden=!showMap}
@@ -504,11 +549,21 @@ async function main(){
       lastArea=place;$('now').textContent=place.title;$('local').textContent=place.slug==='zampa'?(w.siteWorks.group.visible?'8 May 2026 · Site works':'6 October 2017 · Shopfronts'):place.mt
       $('place').title=place.note?'View the photograph and place note':'Open the city map'
     }
+    $('tourCard').hidden=!tour
+    if(tour){
+      const {stage,reading,distance}=tourCard(tour)
+      const meta=(stage.index+1)+' / '+grandTour.stops.length+(reading?' · Guided walk':' · In '+distance+' m')
+      if($('tourMeta').textContent!==meta)$('tourMeta').textContent=meta
+      if($('tourName').textContent!==stage.title)$('tourName').textContent=stage.title
+      const note=reading?stage.note:''
+      if($('tourNote').textContent!==note)$('tourNote').textContent=note
+      $('tourLine').style.transform='scaleX('+clamp((tour.at-tour.offset)/tourLength,0,1)+')'
+    }
     $('nav').hidden=!showMap
     if(showMap){
       drawMap($('radar'),pos,yaw,false,-1,auto&&!destination,line())
-      $('next').hidden=!auto
-      if(auto){
+      $('next').hidden=!auto||!!tour
+      if(auto&&!tour){
         const here=access?joining:d
         const next=stops.find(s=>s.d>here+3)??stops.at(-1)
         const stage=itinerary?.find(s=>s.d>travel)
@@ -526,7 +581,7 @@ async function main(){
       photoIndex=v;$('shot').classList.toggle('ready',v>=0);title('shot',v>=0?'Photograph “'+pictures[v].title+'” (C)':'Take a photograph (C)')
     }
     const hint=t<tipUntil?(touch?'Use the stick to walk · Drag to look · Tap ↑ to jump':'W A S D to walk · Drag to look · Space to jump · 8 for 8×'):v>=0&&!cards[v]&&!close?'Photo opportunity · '+pictures[v].title:''
-    $('tip').textContent=hint;$('tip').hidden=!hint||close
+    $('tip').textContent=hint;$('tip').hidden=!hint||close||!!tour
   }
   // Keep touch movement separate from free look so two fingers can steer and walk.
   game.onpointerdown=e=>{
@@ -579,7 +634,7 @@ async function main(){
     if(k==='KeyJ')openBook()
     if(k==='KeyC')shoot()
     if(k==='Space')takeOff()
-    if(k==='KeyG')guide(!auto)
+    if(k==='KeyG')toggleGuide()
     if(k.startsWith('Digit')||k.startsWith('Numpad')){
       const rate=Number(k.at(-1))
       if(paces.includes(rate))selectPace(rate)
@@ -608,7 +663,8 @@ async function main(){
     if(Math.hypot(x,z)>.08&&auto)guide(false)
     if(auto&&access){
       const total=access.at(-1).d
-      travel=Math.min(total,travel+guideSpeed(pace)*dt)
+      const finished=tour&&advanceTour(tour,dt,guideSpeed(pace))
+      travel=tour?tour.at:Math.min(total,travel+guideSpeed(pace)*dt)
       Object.assign(pos,{under:false},along(travel,access));d=project(pos).d
       if(t>freeUntil&&!look){
         const a=along(travel-.72,access),b=destination||travel+3<total?along(travel+3,access):along(joining+travel+3-total)
@@ -617,7 +673,7 @@ async function main(){
         // A manual look always takes precedence over these gentle turns.
         // Keep aiming at the destination on the last rendered frame. At
         // 8× a single frame looking down the path can miss the portico.
-        const stage=itinerary?.find(s=>s.d>=travel)
+        const stage=tour?(tour.stages[tour.index]??tour.stages.at(-1)):itinerary?.find(s=>s.d>=travel)
         const focus=still||access!==squarePath?0:.72*(1-clamp((travel-6)/18,0,1))
         let lookAt=dir+angle(Math.atan2(144.3-pos.z,152.4-pos.x)-dir)*focus
         const gradeAngle=pos.under||pos.x>598||Math.abs(pos.z+61)<9||Math.abs(pos.z-109)<13?Math.atan2(ground(b.x,b.z,b.under)-ground(a.x,a.z,a.under),Math.hypot(b.x-a.x,b.z-a.z)) : 0
@@ -637,7 +693,8 @@ async function main(){
         yaw+=angle(lookAt-yaw)*(1-Math.exp(-dt*3.6*Math.sqrt(pace)))
         pitch=fade(pitch,elevation,2.4*Math.sqrt(pace),dt)
       }
-      if(travel>=total){
+      if(tour?finished:travel>=total){
+        if(tour){tour=null;tourResume=null}
         access=null
         if(destination){
           const end=destination
@@ -722,6 +779,7 @@ async function main(){
   }
   if(linkedView)begin(linkedView)
   else if(linkedWalk)startWalk(linkedWalk)
+  else if(linkedTour)walkKey==='barrakka'?startShort():startTour()
   tick(last);loader.hidden=true
 }
 main().catch(error=>{
