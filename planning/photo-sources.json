@@ -1,0 +1,90 @@
+[
+  {
+    "key": "bridge",
+    "title": "City Gate, Valletta 002",
+    "author": "Matthew Axiak",
+    "date": "3 September 2019",
+    "caption": "Looking along the bridge towards Republic Street",
+    "url": "https://commons.wikimedia.org/wiki/File:City_Gate%2C_Valletta_002.jpg",
+    "use": "New gate faces, older bastion courses and exposed rock.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "28de51c96719d8231804a1f65fce3a400b02b35a8047c4e5eee6f7340cf5b7d4"
+  },
+  {
+    "key": "parliament",
+    "title": "Malta’s Parliament building in Valletta",
+    "author": "Joe Ambrogio",
+    "date": "28 March 2020",
+    "caption": "Limestone screens above the Parliament entrance",
+    "url": "https://commons.wikimedia.org/wiki/File:Malta%E2%80%99s_Parliament_building_in_Valletta.jpg",
+    "use": "Unshadowed limestone on the battered corner, repeated slab samples on the screens.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "e9041608d112da2c02b28113c1f46a95b5c679f6008c32a6583f29d9537a06c1"
+  },
+  {
+    "key": "teatru",
+    "title": "Malta - Valletta - Republic Street - Royal Opera House Site (Ruins since 1942)",
+    "author": "Txllxt TxllxT",
+    "date": "6 October 2017",
+    "caption": "Two flights of steps meet at the corner of the theatre",
+    "url": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Republic_Street_-_Royal_Opera_House_Site_(Ruins_since_1942).jpg",
+    "use": "Small carved stone panels beside the two stairways.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "7455cede830b40480b6c55fee7e5d077f6f378f0c85675f7b2149a50a5f07431"
+  },
+  {
+    "key": "opera4",
+    "title": "Malta - Valletta - Republic Street - View into Ordnance Street along Royal Opera House Site",
+    "author": "Txllxt TxllxT",
+    "date": "6 October 2017",
+    "caption": "Looking uphill beside the opera house",
+    "url": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Republic_Street_-_View_into_Ordnance_Street_along_Royal_Opera_House_Site.jpg",
+    "use": "Place note only.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "1bf06e79714660e0f5d0a82be62b1388afe5cfaa9277ce98ed433f7af1ed8078"
+  },
+  {
+    "key": "castille",
+    "title": "Auberge de Castille, Valletta 001",
+    "author": "Matthew Axiak",
+    "date": "14 August 2019",
+    "caption": "The main entrance across the fountain in Castille Square",
+    "url": "https://commons.wikimedia.org/wiki/File:Auberge_de_Castille%2C_Valletta_001.jpg",
+    "use": "Relief, carved crest and ordinary window bays, with repeated unobstructed sections.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "866c638f9917fbf41428b8fd6d3ac02e4235bcfb628f8af4df94dfd35226449a"
+  },
+  {
+    "key": "barrakka-gallery",
+    "title": "Malta - Valletta - Upper Barrakka Gardens 25 Terraced Arches 1661",
+    "author": "Txllxt TxllxT",
+    "date": "8 October 2017",
+    "caption": "The garden path and the inner arcade",
+    "url": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Upper_Barrakka_Gardens_25_Terraced_Arches_1661.jpg",
+    "use": "Place note only.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "1874e87b453cf0656133916ae0048a5e7584cd4b9711857fd7e755cf482c65d3"
+  },
+  {
+    "key": "barrakka-battery-15",
+    "title": "Malta - Valletta - Upper Barrakka Gardens 15 Terraced Arches 1661 - Saluting Battery",
+    "author": "Txllxt TxllxT",
+    "date": "8 October 2017",
+    "caption": "Fort St Angelo beyond the gun line, before the terrace was repaved in 2020",
+    "url": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Upper_Barrakka_Gardens_15_Terraced_Arches_1661_-_Saluting_Battery.jpg",
+    "use": "Place note only.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "e39fc40702f7dbcbd72acdbfdd0e38f11f04fdac23493bdd439cd2064706a212"
+  },
+  {
+    "key": "republic",
+    "title": "Malta - Valletta - Republic Street - Parliament House 2015 by Renzo Piano",
+    "author": "Txllxt TxllxT",
+    "date": "6 October 2017",
+    "caption": "Worn paving and the eastern wing of Parliament House",
+    "url": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Republic_Street_-_Parliament_House_2015_by_Renzo_Piano.jpg",
+    "use": "Paving material on Republic Street and the climb beside the theatre.",
+    "license": "CC BY-SA 4.0",
+    "sha256": "082ffa19d58243b541fe5cbacf2fe94f1dc1afbef7b091952185edf832533258"
+  }
+]
