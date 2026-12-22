@@ -1,6 +1,22 @@
 # Running Play Valletta on the web
 
-The [GitHub repository](https://github.com/philipmeng/play-valletta) holds the editable game, geography, photograph inventory and original imagery. Publish only `walk/web-dist/` to a static HTTPS host. The browser handles navigation, physics, sunlight, the noon gun and local saves. No API key or server process is required.
+The [GitHub repository](https://github.com/philipmeng/play-valletta) holds the editable game, geography, photograph inventory and original imagery. The browser handles navigation, physics, sunlight, the noon gun and local saves. The live site combines the static game with a small Worker for private feedback.
+
+## Sharing and feedback
+
+The HTML includes Open Graph and Twitter card metadata before any scripts run. A 1200 × 630 JPEG at [play-valletta-share.jpg](https://playvalletta.com/play-valletta-share.jpg) supplies the artwork. The game does not preload it. [Artwork brief](social-preview.md)
+
+Players can choose **Feedback** at launch, open **Send feedback** in the walking guide, or visit [the standalone form](https://playvalletta.com/feedback) without loading the game. The Worker accepts same-origin JSON at `POST /api/feedback`. It stores a topic, message, random reference, timestamp and delivery state in the private `feedback` table. The form collects no email address or device identifier. A retry using the same reference is safe. The public site cannot list reports.
+
+Run `node scripts/build-worker.mjs` from `walk/` after the web checks. Publish the resulting `worker-dist` as `dist`, with `client/` served as static assets and `server/index.js` as the Worker. The Sites manifest preserves the project ID and declares `"d1": "DB"` with no static-only setting. Copy `walk/server/drizzle/` to the hosting checkout's root `drizzle/` before packaging. The feedback schema is in `walk/server/db/schema.ts`. Keep previously deployed migrations unchanged.
+
+Configure `FEEDBACK_RECIPIENT` only as a server secret. Activate the destination once with [FormSubmit](https://formsubmit.co/help). The Worker forwards the message, topic and reference after saving. FormSubmit retains submissions for 30 days. The owner can inspect stored reports through Sites database tools even when email fails. A delivery status of `accepted` records a relay acknowledgment, not inbox delivery. Check `pending`, `activation`, `unconfirmed` and `rejected` rows separately. The local preview uses temporary SQLite data and skips the relay.
+
+## Mobile update
+
+On AVIF-capable browsers, four full-resolution surface normal maps reduce startup images from 5,894,434 to 5,444,215 bytes. The original WebP files remain as fallbacks. The estimated total with compressed text is 7.63 MB before fonts and nearby imagery.
+
+On the mobile web path, paving tiles upload only the vertices they actually use. The renderer releases geometry for distant buildings after a grace period. A 548-position simulation including shadow draws estimated peak resident geometry at 340.4 MB, down from 458.8 MB. Geometry uploads over the route changed from 674.1 to 667.7 MB. Paving preparation and tracking added about 64 ms on the test machine and 0.81 MB of CPU-side data. These figures exclude texture memory and do not measure frame rate on a phone.
 
 ## What players download
 
@@ -84,6 +100,6 @@ npm run preview:web
 
 1. Compare the reported bootstrap and total sizes with the table. Investigate an unexplained increase, a missing image or a broken relative path. Keep the notices and downloadable geographic records together with the build.
 2. Test free movement and 8× travel at City Gate, a shop photograph on Republic Street, map jumps and the salute view at `?view=salute`. Check the city on a phone as well as a desktop before promising performance for either.
-3. Save the validated static build as a new hosting version, deploy it to the public audience, then check the live URL with no login. Verify a hashed script, an image, the credits and a deep link. Roll back by redeploying the prior saved version if a regression appears.
+3. Save the validated Worker and client build as a new hosting version, deploy it to the public audience, then check the live URL with no login. Verify a hashed script, an image, the credits, a deep link, the share JPEG and the feedback flow. Roll back by redeploying the prior saved version if a regression appears.
 4. For a future performance pass, measure time to first movement, frame-time percentiles and peak memory on low-end devices. Compare City Gate, a dense shopping street and the open harbour using the same viewport. If city construction dominates, split distant decorative geometry into neighbourhoods while keeping the collision map and skyline available. If texture memory dominates, benchmark [KTX2 GPU textures](https://threejs.org/docs/pages/KTX2Loader.html) against the WebP path before adding a decoder.
 

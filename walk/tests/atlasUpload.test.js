@@ -3,6 +3,45 @@ import assert from 'node:assert/strict'
 import {webTextures} from '../src/webTextures.js'
 import {setImmediate as settle} from 'node:timers/promises'
 
+test('the atlas leads the queue and an unsupported or broken normal map keeps its full WebP fallback',async()=>{
+  const prior=globalThis.document
+  try{
+    const reads=[],pictures=[]
+    globalThis.document={createElement(tag){
+      if(tag==='source')return {}
+      if(tag==='picture')return {append(source,img){img.source=source}}
+      assert.equal(tag,'img')
+      return {set src(webp){
+        const {type,srcset}=this.source
+        pictures.push({type,srcset,webp})
+        if(srcset==='./broken.avif')this.onerror(new Error('decode'))
+        else{
+          this.currentSrc=srcset==='./supported.avif'?srcset:webp
+          this.onload()
+        }
+      }}
+    }}
+    const keys=['supported','unsupported','broken']
+    const files=Object.fromEntries(keys.map(k=>[k,{file:k+'.webp',avif:k+'.avif'}]))
+    const manifest={atlas:'sheet.webp',cols:1,size:128,files}
+    const batch=webTextures(manifest,true,{async loadAsync(url){
+      reads.push(url)
+      return {currentSrc:url}
+    }})
+    const fitted=[]
+    const maps=keys.map(k=>batch.loadKey(k,t=>fitted.push(t)))
+    assert.ok((await batch.start(1)).every(r=>r.status==='fulfilled'))
+    assert.deepEqual(reads,['./sheet.webp','./broken.webp'])
+    assert.deepEqual(pictures,keys.map(k=>({type:'image/avif',srcset:'./'+k+'.avif',webp:'./'+k+'.webp'})))
+    assert.deepEqual(maps.map(t=>t.image.currentSrc),['./supported.avif','./unsupported.webp','./broken.webp'])
+    assert.deepEqual(fitted,maps)
+    assert.equal(manifest.atlasImage.currentSrc,'./sheet.webp')
+  }finally{
+    if(prior===undefined)delete globalThis.document
+    else globalThis.document=prior
+  }
+})
+
 test('preview tiles share one upload surface and restore their own crop after a detail is evicted',async()=>{
   const prior=globalThis.document
   const atlas={},detail={},draws=[]

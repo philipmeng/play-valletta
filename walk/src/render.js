@@ -1,4 +1,5 @@
 import {sceneRange} from './sceneRange.js'
+import {fixedCity,mobileResidency,packPaving} from './rendererMemory.js'
 import {autoScale} from './webQuality.js'
 import {webTextures} from './webTextures.js'
 import {textureRange} from './textureRange.js'
@@ -209,6 +210,12 @@ export async function initRenderer(canvas,progress){
   if(failure)throw failure.reason
   await yieldFrame()
   progress(93)
+  let afterDraw
+  if(web&&mobile){
+    packPaving(w.groups)
+    fixedCity(scene)
+    afterDraw=mobileResidency(w)
+  }
   const stream=web?batch.stream(w):textureRange(w),range=sceneRange(w,!!web)
   progress(97);await yieldFrame()
   const contact=contactShade(renderer,camera,mobile)
@@ -240,6 +247,7 @@ export async function initRenderer(canvas,progress){
     mask()
     if(contact&&ratio===1)contact.draw(scene)
     else renderer.render(scene,camera)
+    afterDraw?.(t)
   }
   function setScale(q){
     if(q===ratio)return

@@ -33,13 +33,44 @@ class TileSource extends Source {
   set data(image){this.detail=image}
 }
 
+// Native source selection avoids probing formats or downloading both maps.
+// Keep the detached picture intact while the texture owns its image. Removing
+// the selected source could make the browser fetch the fallback as well.
+function normalImage(avif,webp){
+  return new Promise((resolve,reject)=>{
+    const picture=document.createElement('picture'),source=document.createElement('source')
+    const img=document.createElement('img')
+    source.type='image/avif'
+    source.srcset=avif
+    img.onload=()=>resolve(img)
+    img.onerror=reject
+    picture.append(source,img)
+    img.src=webp
+  })
+}
+
 // The atlas always covers the whole city. Only nearby façades need a second
 // request. Keep the Texture identity used by cloned materials and uniforms.
-export function webTextures(manifest,mobile,loader=new ImageLoader()){
-  const batch=textureBatch(loader),tiles=[],read=atlasReader(manifest)
+// All media are same-origin. Use the same request mode as CSS, album images
+// and image preload links so the browser can reuse in-flight requests.
+export function webTextures(manifest,mobile,loader=new ImageLoader().setCrossOrigin(undefined)){
+  const tiles=[],read=atlasReader(manifest),alternates=new Map()
+  const batch=textureBatch({loadAsync(url){
+    const avif=alternates.get(url)
+    if(!avif)return loader.loadAsync(url)
+    // A network or decoder error retries once with the original WebP.
+    alternates.delete(url)
+    return normalImage(avif,url)
+  }})
+  // Don't queue the largest, city-wide asset behind every shared map.
+  batch.load('./'+manifest.atlas,atlas=>{
+    manifest.atlasImage=atlas.image
+    for(const {map} of tiles)map.needsUpdate=true
+  })
   function loadKey(key,fit,region){
     const file=manifest.files[key]
     if(!file)throw new Error('Material missing: '+key)
+    if(file.avif)alternates.set('./'+file.file,'./'+file.avif)
     if(file.tile===undefined)return batch.load('./'+file.file,fit)
     const map=new Texture()
     map.source=new TileSource(read,file.tile)
@@ -51,13 +82,6 @@ export function webTextures(manifest,mobile,loader=new ImageLoader()){
     tiles.push({map,file,preview:null})
     return map
   }
-  function start(limit){
-    batch.load('./'+manifest.atlas,atlas=>{
-      manifest.atlasImage=atlas.image
-      for(const {map} of tiles)map.needsUpdate=true
-    })
-    return batch.start(limit)
-  }
   function stream(world){
     const byMap=new Map(tiles.map(t=>[t.map,{...t,regions:[]}]))
     for(const mesh of world.groups){
@@ -68,7 +92,7 @@ export function webTextures(manifest,mobile,loader=new ImageLoader()){
     const records=[...byMap.values()].filter(t=>t.regions.length)
     return detailStream(records,mobile,url=>loader.loadAsync('./'+url))
   }
-  return {loadKey,start,stream}
+  return {loadKey,start:batch.start,stream}
 }
 
 export function detailStream(records,mobile,fetchImage){

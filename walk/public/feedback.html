@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Send feedback · Play Valletta</title>
+<meta name="description" content="Share an idea, report a problem or tell Philip how your walk through Valletta went.">
+<meta property="og:title" content="How was your walk? · Play Valletta">
+<meta property="og:image" content="https://playvalletta.com/play-valletta-share.jpg">
+<meta name="theme-color" content="#14383c">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.48 system-ui,-apple-system,sans-serif;color:#16383d;--paper:#fcf7eb;--teal:#16383d;--line:#16383d36;--muted:#465f60}
+body{margin:0;background:#12393e;min-height:100svh;display:grid;place-items:center;padding:16px}
+main{width:100%;max-width:500px;border-radius:26px;padding:clamp(18px,5vw,32px);background:var(--paper)}
+a{color:inherit;text-underline-offset:4px}
+#brand{display:inline-flex;align-items:center;gap:9px;letter-spacing:.14em;font-size:13px;font-weight:650;text-transform:uppercase;text-decoration:none}
+svg{width:24px;height:24px}
+h1,h2{font:normal clamp(30px,7vw,40px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:26px 0 16px}
+p{margin:0}form{display:grid;gap:16px}fieldset{padding:0;border:0;margin:0;min-width:0}
+legend,.label{font-size:15px;font-weight:600;display:block;padding:0;margin:0 0 8px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.choices label{position:relative;cursor:pointer}
+.choices input{position:absolute;opacity:0;inset:0}
+.choices span{display:grid;place-items:center;border-radius:24px;min-height:43px;border:1px solid var(--line);font-size:14px;font-weight:550}
+.choices input:checked+span{background:#deebe4;color:#113e3b;border-color:#2a6462}
+.choices input:focus-visible+span,:focus-visible{outline:3px solid #bb672b;outline-offset:2px}
+textarea{width:100%;border-radius:14px;border:1px solid #8c9e98;background:#fffdf8;color:inherit;font:inherit;padding:13px;display:block;resize:vertical;min-height:108px}
+textarea::placeholder{color:#627573}
+small,.meta{font-size:14px;color:var(--muted)}.meta{display:flex;justify-content:space-between;gap:12px;margin-top:6px}#count{white-space:nowrap}
+button,.return{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;border-radius:32px;background:var(--teal);color:var(--paper);font:600 16px/1.2 system-ui;cursor:pointer;width:100%;text-decoration:none}
+button:hover,.return:hover{background:#24565b}button:disabled{opacity:.75;cursor:wait}button svg{width:19px;height:19px}
+#problem{color:#942f20;font-weight:500;font-size:15px}#problem:empty,[hidden]{display:none!important}
+#success{text-align:center;padding:12px 0}#success svg{width:46px;height:46px;color:#226157}
+#success h2{margin:14px 0 8px}#success .return{margin-top:25px}
+.embed body{padding:0;min-height:0;background:var(--paper);display:block}
+.embed main{padding:0;max-width:none}
+.embed #brand,.embed h1{display:none}
+@media(max-width:370px){.choices span{font-size:13px}.meta{font-size:13px}}
+</style>
+<script>if(window.parent!==window)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<main>
+<a id="brand" href="/" target="_top"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="currentColor" d="M25 25 12 1 25 8 38 1 25 25 49 12 42 25 49 38 25 25 38 49 25 42 12 49 25 25 1 38 8 25 1 12Z"/></svg>Play Valletta</a>
+<form id="note">
+<h1>How was your walk?</h1>
+<fieldset><legend>What would you like to share?</legend>
+<div class="choices">
+<label><input type="radio" name="topic" value="note" checked><span>A note</span></label>
+<label><input type="radio" name="topic" value="idea"><span>An idea</span></label>
+<label><input type="radio" name="topic" value="bug"><span>A problem</span></label>
+</div></fieldset>
+<div>
+<label for="message" class="label">Your message</label>
+<textarea id="message" name="message" rows="5" required maxlength="1500" placeholder="What stood out on your walk?" aria-describedby="privacy"></textarea>
+<div class="meta"><span id="privacy">Saved privately and emailed to Philip Meng via FormSubmit. Please leave out personal details.</span><span id="count">0 / 1500</span></div>
+</div>
+<div hidden><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
+<p role="alert" id="problem"></p>
+<button id="send" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Send feedback</span></button>
+</form>
+<section id="success" hidden>
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="m12 21 5 5 11-12"/></svg>
+<h2 tabindex="-1">Grazzi!</h2><p>Your feedback has been saved for Philip.</p>
+<a id="done" class="return" href="/" target="_top">Explore Valletta</a>
+</section>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const form=byId('note'),message=byId('message'),button=byId('send'),issue=byId('problem')
+const embedded=window!==parent
+const tell=action=>{if(embedded)parent.postMessage({feedback:action},location.origin)}
+if(embedded){
+  byId('done').textContent='Back to the game'
+  byId('done').onclick=e=>{e.preventDefault();tell('close')}
+  addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();tell('close')}})
+  new ResizeObserver(()=>tell('resize')).observe(document.querySelector('main'))
+}
+let id
+form.oninput=()=>{
+  id=undefined
+  byId('count').textContent=message.value.length+' / 1500'
+  message.setCustomValidity('')
+  issue.textContent=''
+  message.placeholder={note:'What stood out on your walk?',idea:'What would you like to see in Valletta?',bug:'What went wrong? If you can, mention the street, phone or browser you used.'}[form.elements.topic.value]
+}
+form.onsubmit=async event=>{
+  event.preventDefault()
+  if(button.disabled)return
+  const text=message.value.trim()
+  if(!text){message.setCustomValidity('Please add a message.');message.reportValidity();return}
+  const data=new FormData(form)
+  issue.textContent=''
+  const timer=new AbortController()
+  const deadline=setTimeout(()=>timer.abort(),15000)
+  const busy=on=>{
+    button.disabled=on;message.readOnly=on;form.querySelector('fieldset').disabled=on
+    button.querySelector('span').textContent=on?'Sending…':'Send feedback'
+  }
+  busy(true)
+  try{
+    id??=crypto.randomUUID()
+    const result=await fetch('/api/feedback',{method:'POST',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},signal:timer.signal,
+      body:JSON.stringify({id,topic:data.get('topic'),message:text,website:data.get('website')})})
+    if(result.status===429){issue.textContent='Too many messages right now. Please try again in a minute.';return}
+    if(!result.ok||!(await result.json()).ok)throw Error('Not saved')
+    form.hidden=true
+    byId('success').hidden=false
+    byId('success').querySelector('h2').focus()
+    tell('sent')
+  }catch{
+    issue.textContent='Couldn’t confirm delivery. Your message is still here. Check your connection and try again.'
+  }finally{clearTimeout(deadline);busy(false)}
+}
+</script>
+</body></html>

@@ -21,10 +21,39 @@ await mkdir(cache,{recursive:true})
 sharp.cache({memory:40,files:10,items:48})
 sharp.concurrency(1)
 const recipe=hash(await readFile(new URL(import.meta.url)))
-const media=async(key,buf)=>{
-  const file='media/'+key+'.'+hash(buf)+'.webp'
+const media=async(key,buf,ext='webp')=>{
+  const file='media/'+key+'.'+hash(buf)+'.'+ext
   await writeFile(out+'/'+file,buf)
   return file
+}
+// Compare the decoded *directions* against the same 1024px source used
+// by the WebP encoder. Colour error alone can hide bad surface lighting.
+function normalError(source,decoded){
+  if(source.length!==decoded.length)throw Error('Normal map dimensions changed')
+  let error=0
+  for(let i=0;i<source.length;i+=3){
+    const x=source[i]-127.5,y=source[i+1]-127.5,z=source[i+2]-127.5
+    const u=decoded[i]-127.5,v=decoded[i+1]-127.5,w=decoded[i+2]-127.5
+    error+=1-(x*u+y*v+z*w)/Math.sqrt((x*x+y*y+z*z)*(u*u+v*v+w*w))
+  }
+  return error
+}
+const normalQuality={'rough-normal':57,'dark-normal':61,'paving-normal':66,
+  'light-normal':65,'stone-normal':56}
+async function smallerNormal(key,source,full,cached){
+  const quality=normalQuality[key]
+  if(!quality)return
+  const resized=source.clone().resize({width:1024,height:1024,fit:'inside',withoutEnlargement:true})
+  // Preserve the two tangent components at every pixel. Chroma subsampling
+  // is particularly destructive on blue normal maps with fine green edges.
+  const avif=await cached('normal',()=>resized.clone().avif({quality,effort:4,chromaSubsampling:'4:4:4'}).toBuffer(),'avif')
+  if(avif.length>full.length*.90)return
+  const pixels=await resized.removeAlpha().raw().toBuffer()
+  const error=async bytes=>normalError(pixels,await sharp(bytes).removeAlpha().raw().toBuffer())
+  const candidate=await error(avif),prior=await error(full)
+  if(candidate>prior)return
+  console.log(key,'saved',full.length-avif.length,'bytes, relative normal error',(candidate/prior).toFixed(3))
+  return media(key,avif,'avif')
 }
 let pixels=0,originals=0
 async function compile(key,i){
@@ -36,8 +65,8 @@ async function compile(key,i){
   originals+=input.length
   pixels+=width*height
   const id=cache+'/'+key+'-'+hash(recipe+hash(input)+JSON.stringify(region))
-  const cached=async(suffix,create)=>{
-    const filename=id+suffix+'.webp'
+  const cached=async(suffix,create,ext='webp')=>{
+    const filename=id+suffix+'.'+ext
     try{return await readFile(filename)}
     catch(e){if(e.code!=='ENOENT')throw e}
     const data=await create()
@@ -51,6 +80,7 @@ async function compile(key,i){
     .webp({quality,effort:4,smartSubsample:!normal}).toBuffer()
   const full=await cached('full',()=>encode(source.clone(),limit,normal?88:street?80:84))
   const file=await media(key,full)
+  const avif=normal?await smallerNormal(key,source,full,cached):undefined
   let detail=file,aspect
   if(street){
     let texture=full
@@ -66,7 +96,7 @@ async function compile(key,i){
     const tile=await sharp(texture).resize(size,size,{fit:'fill'}).removeAlpha().raw().toBuffer()
     thumbs[i]={input:tile,raw:{width:size,height:size,channels:3},left:i%cols*size,top:Math.floor(i/cols)*size}
   }
-  files[key]={file,...(detail!==file?{detail}:{}),...(street?{tile:i,aspect}:{})}
+  files[key]={file,...(avif?{avif}:{}),...(detail!==file?{detail}:{}),...(street?{tile:i,aspect}:{})}
 }
 let next=0
 await Promise.all(Array.from({length:Math.min(5,Math.max(2,availableParallelism()-1))},async()=>{
@@ -85,15 +115,17 @@ const html=await readFile(out+'/index.html','utf8')
 // The opening photograph is also a required City Gate texture. Use its
 // fingerprinted URL for both so the browser only needs one copy.
 // Start the largest critical resources while the program is in flight.
-const early=[files.bridge.file,atlas,files['rough-normal'].file,files['street-normal'].file]
-const hints=early.map(file=>'<link rel="preload" as="image" type="image/webp" href="./'+file+'">').join('')
+// Preload one format per image. Browsers without AVIF support skip that
+// hint and let the picture element load its ordinary WebP fallback.
+const early=[files.bridge.file,atlas,...['rough-normal','street-normal'].map(k=>files[k].avif??files[k].file)]
+const hints=early.map(file=>'<link rel="preload" as="image" type="image/'+file.split('.').at(-1)+'" href="./'+file+'">').join('')
 const splash=hints+`<style>
 #loader{background:linear-gradient(#0d23363d,#061c2bbf 48%,#071e2ab8),url("./${files.bridge.file}") center/cover;color:#fff9ec;text-shadow:0 2px 14px #0a1e2299}
 #loader .credit{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:20px;color:inherit;font:11px/1.6 system-ui;letter-spacing:.015em;text-underline-offset:3px}
 </style>`
 const credit='<a class="credit" href="./sources.txt" target="_blank" rel="noopener">City Gate · Matthew Axiak · CC BY-SA 4.0</a>'
 await writeFile(out+'/index.html',html.replace('</head>',splash+'<script>globalThis.playValletta='+JSON.stringify(manifest)+'</script></head>').replace('</small>','</small>'+credit))
-for(const file of ['walk.geojson','peninsula.json','blocks.json','licenses.txt','landmarks.txt'])
+for(const file of ['walk.geojson','peninsula.json','blocks.json','licenses.txt','landmarks.txt','play-valletta-share.jpg','feedback.html'])
   await copyFile('public/'+file,out+'/'+file)
 const notes=await readFile('public/sources.txt','utf8')
 await writeFile(out+'/sources.txt',notes+'\nWEB EDITION\nPlay Valletta uses resized WebP copies, preview tiles and selected detail crops. Original filenames and author credits above correspond by image key. Image derivatives retain their respective source licences. Full originals and model code are available at https://github.com/philipmeng/play-valletta\n')
@@ -101,5 +133,6 @@ await writeFile(out+'/.nojekyll','')
 const stats=async path=>(await stat(out+'/'+path)).size
 const sum=async names=>(await Promise.all(names.map(stats))).reduce((a,b)=>a+b,0)
 const baseKeys=entries.slice(keys.length).filter(k=>!['opera4','barrakka-gallery','barrakka-battery-15'].includes(k))
-const sizes={originals,pixels,preview:sheet.length,shared:await sum(baseKeys.map(k=>files[k].file)),media:await sum((await readdir(out+'/media')).map(k=>'media/'+k))}
+const sizes={originals,pixels,preview:sheet.length,shared:await sum(baseKeys.map(k=>files[k].avif??files[k].file)),
+  sharedWebP:await sum(baseKeys.map(k=>files[k].file)),media:await sum((await readdir(out+'/media')).map(k=>'media/'+k))}
 console.log('Web image measurements (bytes, original pixel count)',JSON.stringify(sizes))

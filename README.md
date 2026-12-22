@@ -1,6 +1,6 @@
 # Play Valletta
 
-**[Play at playvalletta.com](https://playvalletta.com/)** · [Take the 30-stop guided walk](https://playvalletta.com/?walk=grand-tour) · [Visit the noon salute](https://playvalletta.com/?view=salute)
+**[Play at playvalletta.com](https://playvalletta.com/)** · [Take the 30-stop guided walk](https://playvalletta.com/?walk=grand-tour) · [Visit the noon salute](https://playvalletta.com/?view=salute) · [Send feedback](https://playvalletta.com/feedback)
 
 Explore Valletta, Malta, in a first-person 3D walking game built with Three.js. Walk freely from City Gate, take the 2.82 km guided tour through the cathedral district, St George’s Square and Fort St Elmo, or take the 473 m short walk to Upper Barrakka for the noon gun. Open a place name to compare its model with dated street photographs.
 
@@ -20,7 +20,9 @@ npm run check:web
 npm run preview:web
 ```
 
-Serve the contents of `walk/web-dist/` from a static HTTPS host. No map API key, backend or database is needed. Use `npm run dev` to work with the original images, or `npm run portable` to create the full-resolution, self-contained `Play Valletta.html` in the project root. Run `node scripts/check-portable.mjs` to verify its images.
+The game can run from a static HTTPS host without a map API key. To test feedback locally after building the web edition, run `node scripts/build-worker.mjs`, then `node scripts/preview-worker.mjs`. This preview uses an in-memory SQLite database and sends no mail. See [hosting and feedback](planning/hosting.md) for production setup.
+
+Use `npm run dev` to work with the original images, or `npm run portable` to create the full-resolution, self-contained `Play Valletta.html` in the project root. Run `node scripts/check-portable.mjs` to verify its images.
 
 ## Explore the project
 

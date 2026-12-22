@@ -170,6 +170,39 @@ async function main(){
   }
   panel.onclose=()=>{syncSound();nextMap=0;if(!panel.open)$('page').replaceChildren()}
   panel.addEventListener('click',e=>{if(e.target===panel)panel.close()})
+  // The same lightweight form also works by itself on phones without WebGL.
+  // It loads only on request. The native dialog pauses the walk and sound.
+  function feedback(){
+    if(location.protocol==='file:'){
+      window.open('https://playvalletta.com/feedback','_blank','noopener')
+      return
+    }
+    present('Send feedback','<iframe id="feedbackForm" title="Feedback for Philip Meng" src="./feedback.html"></iframe><p id="feedbackLoading" role="status">Opening the form…</p>')
+    const frame=$('feedbackForm')
+    const loading=$('feedbackLoading')
+    const fallback=setTimeout(()=>{
+      loading.innerHTML='<a href="https://playvalletta.com/feedback" target="_blank" rel="noopener">Open feedback in a new tab</a>'
+    },6500)
+    function resize(){
+      const content=frame.contentDocument?.querySelector('main')
+      if(!content)return
+      clearTimeout(fallback)
+      loading.hidden=true
+      frame.style.height=Math.ceil(content.getBoundingClientRect().height+8)+'px'
+    }
+    function receive(event){
+      if(event.origin!==location.origin||event.source!==frame.contentWindow)return
+      if(event.data?.feedback==='close')panel.close()
+      if(event.data?.feedback==='resize'||event.data?.feedback==='sent')resize()
+    }
+    frame.addEventListener('load',resize)
+    addEventListener('message',receive)
+    panel.addEventListener('close',()=>{
+      clearTimeout(fallback)
+      removeEventListener('message',receive)
+    },{once:true})
+  }
+  tap('feedback',feedback)
   // Auto travel is always opt-in. A map excursion stops at the selected
   // street, while joining a tour walks to its nearest point before continuing.
   let access=null,travel=0,joining=0,destination=null,itinerary=null
@@ -484,6 +517,8 @@ async function main(){
     const items=[['W A S D','Walk and sidestep'],['↑ ↓','Walk forward or back'],['← →','Turn left or right'],['R F','Look up or down'],['Shift','Run'],['Space','Jump'],['G','Start or pause the guide'],['1 2 4 8','Choose walking speed'],['M','City map and viewpoints'],['C J','Take a photo or open journal'],['H','Hide or show the controls'],['Esc','Close this panel or pause']]
     const rows=items.map(([k,msg])=>'<div><span>'+msg+'</span><div>'+k.split(' ').map(keycap).join(' ')+'</div></div>').join('')
     present('Walking guide','<div class="inner"><p class="explain">Drag the scene to look around. Scroll to zoom. Use Space or the up-arrow button to jump. The speed button cycles from 1× to 8× for both manual and guided travel. On touchscreens, use the thumbstick to walk. Roam freely on the streets, in the arcades and across the squares. Select a street on the map to walk there. Guided walk explores both Barrakka gardens, St John’s, the palace and Fort St Elmo. Tap the tour caption to choose a stop. G pauses or rejoins the tour. The 473 m short walk is on the map. Palace circuit starts in Republic Square and loops past the palace and food market. Lower Republic Street goes downhill from St George’s Square to St Dominic Street. Open City map to continue to Fort St Elmo, follow Old Theatre Street to St Paul’s or take St Christopher Street in either direction. The St Michael walk passes the old workshops on its way to Marsamxett. To get to Boat Street, take St Dominic Steps through the sally port beneath St Sebastian Street. The south walk on St Christopher Street crosses Merchants Street and descends to Lower Barrakka Gardens. Any movement key or the thumbstick returns control to you.</p><div class="keys">'+rows+'</div><div class="settings"><label>Render detail<select id="detail"><option value="0">Auto</option><option value="1">High</option><option value="0.78">Balanced</option><option value="0.58">Light</option></select></label><label>Steady camera<input id="steady" type="checkbox"></label><label>Show minimap<input type="checkbox" id="showmap"></label></div><p class="explain">Select a landmark name for a dated street photograph. Elsewhere, the street name opens the map. Look for three views in your photo journal. Your pictures and progress stay in this browser.</p><div class="credits">A 3D reconstruction using street photography of Valletta. Building dimensions and grades are estimates. Some shop displays and architectural details come from other locations in Valletta. See the full photographic credits and licences in Sources and data. '+quickLink+' · ODbL. Elevations adapted from Malta Planning Authority, 2018, CC BY 4.0. Materials by Poly Haven, CC0. <a href="'+(globalThis.vallettaCredits ?? './sources.txt')+'" target="_blank" rel="noopener">Sources and data</a></div></div>')
+    $('page').querySelector('.inner').insertAdjacentHTML('afterbegin','<button class="text" id="feedbackHelp">'+icon('feedback')+'Send feedback</button>')
+    tap('feedbackHelp',feedback)
     $('detail').value=String(q);$('detail').onchange=()=>{q=Number($('detail').value);write('q',q);r.quality(q)}
     $('steady').checked=still;$('steady').onchange=()=>{still=$('steady').checked;write('still',still)}
     $('showmap').checked=showMap;$('showmap').onchange=()=>{showMap=$('showmap').checked;write('map',showMap);$('nav').hidden=!showMap}
@@ -785,7 +820,7 @@ async function main(){
 main().catch(error=>{
   console.error(error)
   const reason=String(error?.message||error||'')
-  loader.innerHTML='<p>Valletta could not open.</p><small></small><button>Reload walk</button>'
+  loader.innerHTML='<p>Valletta could not open.</p><small></small><button>Reload walk</button><a class="reportLoad" href="https://playvalletta.com/feedback">Report a loading problem</a>'
   loader.querySelector('small').textContent=/webgl|graphics context/i.test(reason)
     ?'Enable WebGL 2 and hardware acceleration, then try again.'
     :reason.startsWith('Material missing:')

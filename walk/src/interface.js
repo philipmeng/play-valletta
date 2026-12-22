@@ -7,6 +7,7 @@ import {roamOutline,roamBlocks,roamEdges} from './roaming.js'
 import {stops,route,along,length} from './route.js'
 export const $=id=>document.getElementById(id)
 const symbols={
+ feedback:'<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/>',
  jump:'<path d="M4 20h16M12 16V3m-6 6 6-6 6 6"/>',
  map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/>',
  focus:'<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="3"/>',
@@ -49,6 +50,7 @@ export function installUI(){
       </main>
     </div>
     <div class="tools" id="tools">
+      <button id="feedback" class="pill" aria-label="Send feedback" title="Send feedback">${icon('feedback')}<span>Feedback</span></button>
       ${action('audio','sound','Sound on')}${action('help','help','Controls and settings')}${action('full','expand','Full screen')}
     </div>
     <section id="hud" hidden>
